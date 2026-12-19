@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación de preparación para la IA | Zion Tech Group</title>
+<meta name="description" content="Evalúe la preparación de su organización para la IA en seis dimensiones y obtenga orientaciones para avanzar.">
+<link rel="canonical" href="https://ziontechgroup.com/ai-readiness-assessment/index-es.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-readiness-assessment/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-readiness-assessment/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/ai-readiness-assessment/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/ai-readiness-assessment/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/ai-readiness-assessment/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/ai-readiness-assessment/">
+<style>body{margin:0;background:#080b16;color:#f8fafc;font:16px/1.6 system-ui,sans-serif}a{color:#b9a4f7;text-decoration:none}.wrap{max-width:900px;margin:auto;padding:24px}.brand{font-size:20px;font-weight:850;background:linear-gradient(90deg,#a78bfa,#f0abfc);background-clip:text;color:transparent}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em}label{display:block;margin:16px 0 6px;font-size:15px}select{width:100%;padding:11px;border-radius:9px;border:1px solid #26324d;background:#0e1528;color:#fff;box-sizing:border-box}button{margin-top:22px;padding:12px 20px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:750;cursor:pointer}.r{margin-top:22px;background:#0c1222;border:1px solid #26324d;border-radius:12px;padding:20px}.score{font-size:44px;font-weight:800;color:#f0abfc}.net{border-top:1px solid #26324d;margin-top:50px;padding-top:26px;color:#aab6d0}.net li{margin:6px 0}[hidden]{display:none!important}.lang-list{display:flex;gap:8px 16px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 8px}.lang-list [aria-current=page]{font-weight:750;text-decoration:underline}a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}.directory-return{text-decoration:underline}</style>
+<script src="./score.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<a class="brand" href="https://ziontechgroup.com">Zion Tech Group</a>
+<h1>🧭 Evaluación de preparación para la IA</h1>
+<p style="color:#aab6d0">Seis preguntas, una puntuación y orientaciones prácticas para la adopción. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<nav aria-label="Idioma de la evaluación" aria-describedby="locale-reset">
+<ul class="lang-list">
+<li><a href="./" lang="en" hreflang="en">English</a></li>
+<li><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><a href="./index-es.html" lang="es" hreflang="es" aria-current="page">Español</a></li>
+<li><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></li>
+</ul>
+<p id="locale-reset" style="color:#aab6d0">Al cambiar de idioma, se reinician las respuestas.</p>
+</nav>
+<div id="qs">
+<label for="q0">1. Calidad de los datos: ¿qué tan organizados y accesibles están sus datos?</label>
+<select id="q0"><option value="1">Datos dispersos y desorganizados</option><option value="2">Algunas fuentes estructuradas</option><option value="3">Flujos de datos gobernados y documentados</option></select>
+<label for="q1">2. Competencias: ¿qué experiencia interna hay en IA y aprendizaje automático?</label>
+<select id="q1"><option value="1">Ninguna</option><option value="2">Algunas personas impulsan iniciativas</option><option value="3">Equipo dedicado</option></select>
+<label for="q2">3. Infraestructura: ¿qué madurez tienen la nube y las herramientas?</label>
+<select id="q2"><option value="1">Principalmente sistemas locales heredados</option><option value="2">Entorno híbrido, con algo de integración y entrega continuas</option><option value="3">Entorno nativo de la nube y automatizado</option></select>
+<label for="q3">4. Gobernanza: ¿hay políticas de uso de IA?</label>
+<select id="q3"><option value="1">Ninguna</option><option value="2">Directrices informales</option><option value="3">Política formal y comité de revisión</option></select>
+<label for="q4">5. Casos de uso: ¿se han identificado oportunidades de alto valor para la IA?</label>
+<select id="q4"><option value="1">Todavía no</option><option value="2">Algunas ideas</option><option value="3">Lista priorizada con responsables</option></select>
+<label for="q5">6. Liderazgo: ¿hay respaldo ejecutivo?</label>
+<select id="q5"><option value="1">Dirección escéptica</option><option value="2">Dirección interesada</option><option value="3">Dirección que apoya activamente las iniciativas</option></select>
+</div>
+<button type="button" id="score-button" aria-controls="r">Ver mi puntuación</button>
+<div aria-live="polite" aria-atomic="true">
+<div class="r" id="r" hidden>
+<p>Puntuación de preparación: <span class="score" id="percent"></span> — <b id="stage"></b></p>
+<p style="color:#aab6d0">Siguiente paso recomendado: <span id="recommendation"></span></p>
+<p><a href="https://ziontechgroup.com/configurator/">Solicitar una hoja de ruta personalizada a Zion →</a></p>
+</div>
+</div>
+<template id="recommendations">
+<span data-tier="0" data-stage="Exploración">Empiece con formación y una prueba piloto de bajo riesgo, como clasificar correos o tomar notas de reuniones.</span>
+<span data-tier="1" data-stage="Consolidación">Formalice la gobernanza, elija 2 o 3 casos de uso pendientes y mida el retorno con nuestra calculadora.</span>
+<span data-tier="2" data-stage="Expansión">Adopte un enfoque de plataforma: orquestación de agentes, automatización del cumplimiento e infraestructura compartida de evaluación.</span>
+</template>
+<div class="net">
+<h2>Red de aplicaciones de IA de Zion</h2>
+<p><a class="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-es.html" hreflang="es">Volver al directorio de aplicaciones de Zion</a></p>
+<ul>
+<li><a href="https://ziontechgroup.com/">Zion Tech Group — página principal</a></li>
+<li><a href="https://ziontechgroup.com/contract-clause-reviewer/">Revisor de cláusulas contractuales</a></li>
+<li><a href="https://ziontechgroup.com/cloud-cost-estimator/">Estimador de costes en la nube</a></li>
+<li><a href="https://ziontechgroup.com/roi-calculator/">Calculadora de ROI de IA</a></li>
+<li><a href="https://ziontechgroup.com/sql-query-explainer/">Explicador de consultas SQL</a></li>
+<li><a href="https://ziontechgroup.com/changelog-writer/">Redactor de registros de cambios</a></li>
+<li><a href="https://compliance.ziontechgroup.com/">Auditor de cumplimiento de IA</a></li>
+<li><a href="https://orchestrator.ziontechgroup.com/">Orquestador de agentes de IA</a></li>
+</ul>
+<p>¿Quiere un plan de adopción guiado? <a href="https://ziontechgroup.com/configurator/">Preparar su propuesta →</a></p>
+</div>
+<p style="color:#8793ac;margin-top:30px">© 2026 Zion Tech Group</p>
+</main>
+</body>
+</html>

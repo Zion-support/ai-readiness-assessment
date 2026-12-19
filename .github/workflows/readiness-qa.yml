@@ -1,0 +1,28 @@
+name: Readiness localization and score QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Verify static readiness routes and keyboard scoring
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify generated locale pages
+        run: node scripts/build.mjs --check
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/readiness-qa"
+          "$RUNNER_TEMP/readiness-qa/bin/python" -m pip install playwright==1.62.0
+          "$RUNNER_TEMP/readiness-qa/bin/python" -m playwright install --with-deps chromium
+      - name: Exercise fictional answers and locale paths
+        run: '"$RUNNER_TEMP/readiness-qa/bin/python" tests/readiness_browser.py'
