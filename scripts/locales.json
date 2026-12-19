@@ -1,0 +1,382 @@
+{
+  "en": {
+    "suffix": "",
+    "dir": "en",
+    "name": "English",
+    "title": "AI Readiness Assessment",
+    "desc": "Score your organization's AI readiness across 6 dimensions and get a roadmap.",
+    "intro": "Six questions, one score, a practical adoption roadmap. Free tool by",
+    "language": "Assessment language",
+    "reset": "Changing language resets your answers.",
+    "button": "Get my score",
+    "score": "Readiness score",
+    "next": "Recommended next step",
+    "stages": [
+      "Explorer",
+      "Builder",
+      "Scaler"
+    ],
+    "tips": [
+      "Start with education + one low-risk pilot (e.g. AI email triage or meeting notes).",
+      "Formalize governance, pick 2–3 backlog use cases, measure ROI with our calculator.",
+      "Move to platform thinking: agent orchestration, compliance automation, shared eval infrastructure."
+    ],
+    "roadmap": "Get a tailored roadmap from Zion →",
+    "network": "Zion AI Apps Network",
+    "ret": "Back to the Zion App Network directory",
+    "related": [
+      "Zion Tech Group — Main Hub",
+      "Contract Clause Reviewer",
+      "Cloud Cost Estimator",
+      "AI ROI Calculator",
+      "SQL Query Explainer",
+      "Changelog Writer",
+      "AI Compliance Auditor",
+      "AI Agent Orchestrator"
+    ],
+    "guided": "Ready for a guided adoption plan?",
+    "proposal": "Build your proposal →",
+    "q": [
+      [
+        "Data quality: how clean and accessible is your data?",
+        "Chaotic silos",
+        "Some structured sources",
+        "Governed, documented pipelines"
+      ],
+      [
+        "Skills: internal AI/ML expertise?",
+        "None",
+        "A few champions",
+        "Dedicated team"
+      ],
+      [
+        "Infrastructure: cloud & tooling maturity?",
+        "Mostly on-prem legacy",
+        "Hybrid, some CI/CD",
+        "Cloud-native, automated"
+      ],
+      [
+        "Governance: AI usage policies in place?",
+        "None",
+        "Informal guidelines",
+        "Formal policy + review board"
+      ],
+      [
+        "Use cases: identified high-value AI opportunities?",
+        "Not yet",
+        "A few ideas",
+        "Prioritized backlog with owners"
+      ],
+      [
+        "Leadership: executive sponsorship?",
+        "Skeptical",
+        "Interested",
+        "Actively sponsoring initiatives"
+      ]
+    ]
+  },
+  "pt-BR": {
+    "suffix": "pt-br",
+    "dir": "pt",
+    "name": "Português (Brasil)",
+    "title": "Avaliação de prontidão para IA",
+    "desc": "Avalie a prontidão da sua organização para IA em seis dimensões e receba orientações para avançar.",
+    "intro": "Seis perguntas, uma pontuação e orientações práticas para adoção. Ferramenta gratuita da",
+    "language": "Idioma da avaliação",
+    "reset": "Ao trocar de idioma, suas respostas são reiniciadas.",
+    "button": "Ver minha pontuação",
+    "score": "Pontuação de prontidão",
+    "next": "Próximo passo recomendado",
+    "stages": [
+      "Exploração",
+      "Estruturação",
+      "Expansão"
+    ],
+    "tips": [
+      "Comece com capacitação e um piloto de baixo risco, como triagem de e-mails ou anotações de reuniões.",
+      "Formalize a governança, escolha 2 a 3 casos de uso da lista e meça o retorno com nossa calculadora.",
+      "Passe a trabalhar com uma plataforma: orquestração de agentes, automação de conformidade e infraestrutura compartilhada de avaliação."
+    ],
+    "roadmap": "Solicitar um plano de adoção personalizado à Zion →",
+    "network": "Rede de apps de IA da Zion",
+    "ret": "Voltar ao diretório da rede de apps da Zion",
+    "related": [
+      "Zion Tech Group — página principal",
+      "Revisor de cláusulas contratuais",
+      "Estimador de custos de nuvem",
+      "Calculadora de ROI de IA",
+      "Explicador de consultas SQL",
+      "Redator de registros de alterações",
+      "Auditor de conformidade de IA",
+      "Orquestrador de agentes de IA"
+    ],
+    "guided": "Quer orientação para seu plano de adoção?",
+    "proposal": "Montar sua proposta →",
+    "q": [
+      [
+        "Qualidade dos dados: quão organizados e acessíveis são seus dados?",
+        "Dados dispersos e desorganizados",
+        "Algumas fontes estruturadas",
+        "Fluxos de dados governados e documentados"
+      ],
+      [
+        "Competências: qual é a experiência interna em IA e aprendizado de máquina?",
+        "Nenhuma",
+        "Algumas pessoas lideram iniciativas",
+        "Equipe dedicada"
+      ],
+      [
+        "Infraestrutura: qual é a maturidade da nuvem e das ferramentas?",
+        "Principalmente sistemas legados locais",
+        "Ambiente híbrido, com alguma integração e entrega contínuas",
+        "Ambiente nativo de nuvem e automatizado"
+      ],
+      [
+        "Governança: há políticas de uso de IA?",
+        "Nenhuma",
+        "Diretrizes informais",
+        "Política formal e comitê de revisão"
+      ],
+      [
+        "Casos de uso: já foram identificadas oportunidades de alto valor para IA?",
+        "Ainda não",
+        "Algumas ideias",
+        "Lista priorizada com responsáveis"
+      ],
+      [
+        "Liderança: há patrocínio executivo?",
+        "Liderança cética",
+        "Liderança interessada",
+        "Liderança apoia ativamente as iniciativas"
+      ]
+    ]
+  },
+  "es": {
+    "suffix": "es",
+    "dir": "es",
+    "name": "Español",
+    "title": "Evaluación de preparación para la IA",
+    "desc": "Evalúe la preparación de su organización para la IA en seis dimensiones y obtenga orientaciones para avanzar.",
+    "intro": "Seis preguntas, una puntuación y orientaciones prácticas para la adopción. Herramienta gratuita de",
+    "language": "Idioma de la evaluación",
+    "reset": "Al cambiar de idioma, se reinician las respuestas.",
+    "button": "Ver mi puntuación",
+    "score": "Puntuación de preparación",
+    "next": "Siguiente paso recomendado",
+    "stages": [
+      "Exploración",
+      "Consolidación",
+      "Expansión"
+    ],
+    "tips": [
+      "Empiece con formación y una prueba piloto de bajo riesgo, como clasificar correos o tomar notas de reuniones.",
+      "Formalice la gobernanza, elija 2 o 3 casos de uso pendientes y mida el retorno con nuestra calculadora.",
+      "Adopte un enfoque de plataforma: orquestación de agentes, automatización del cumplimiento e infraestructura compartida de evaluación."
+    ],
+    "roadmap": "Solicitar una hoja de ruta personalizada a Zion →",
+    "network": "Red de aplicaciones de IA de Zion",
+    "ret": "Volver al directorio de aplicaciones de Zion",
+    "related": [
+      "Zion Tech Group — página principal",
+      "Revisor de cláusulas contractuales",
+      "Estimador de costes en la nube",
+      "Calculadora de ROI de IA",
+      "Explicador de consultas SQL",
+      "Redactor de registros de cambios",
+      "Auditor de cumplimiento de IA",
+      "Orquestador de agentes de IA"
+    ],
+    "guided": "¿Quiere un plan de adopción guiado?",
+    "proposal": "Preparar su propuesta →",
+    "q": [
+      [
+        "Calidad de los datos: ¿qué tan organizados y accesibles están sus datos?",
+        "Datos dispersos y desorganizados",
+        "Algunas fuentes estructuradas",
+        "Flujos de datos gobernados y documentados"
+      ],
+      [
+        "Competencias: ¿qué experiencia interna hay en IA y aprendizaje automático?",
+        "Ninguna",
+        "Algunas personas impulsan iniciativas",
+        "Equipo dedicado"
+      ],
+      [
+        "Infraestructura: ¿qué madurez tienen la nube y las herramientas?",
+        "Principalmente sistemas locales heredados",
+        "Entorno híbrido, con algo de integración y entrega continuas",
+        "Entorno nativo de la nube y automatizado"
+      ],
+      [
+        "Gobernanza: ¿hay políticas de uso de IA?",
+        "Ninguna",
+        "Directrices informales",
+        "Política formal y comité de revisión"
+      ],
+      [
+        "Casos de uso: ¿se han identificado oportunidades de alto valor para la IA?",
+        "Todavía no",
+        "Algunas ideas",
+        "Lista priorizada con responsables"
+      ],
+      [
+        "Liderazgo: ¿hay respaldo ejecutivo?",
+        "Dirección escéptica",
+        "Dirección interesada",
+        "Dirección que apoya activamente las iniciativas"
+      ]
+    ]
+  },
+  "fr": {
+    "suffix": "fr",
+    "dir": "fr",
+    "name": "Français",
+    "title": "Évaluation de la maturité en IA",
+    "desc": "Évaluez la maturité de votre organisation en IA selon six dimensions et obtenez des pistes pour avancer.",
+    "intro": "Six questions, un score et des pistes concrètes d’adoption. Un outil gratuit de",
+    "language": "Langue de l’évaluation",
+    "reset": "Changer de langue réinitialise vos réponses.",
+    "button": "Afficher mon score",
+    "score": "Score de maturité",
+    "next": "Prochaine étape recommandée",
+    "stages": [
+      "Exploration",
+      "Structuration",
+      "Déploiement à grande échelle"
+    ],
+    "tips": [
+      "Commencez par une formation et un pilote à faible risque, par exemple le tri des e-mails ou la prise de notes en réunion.",
+      "Formalisez la gouvernance, choisissez 2 à 3 cas d’usage prioritaires et mesurez le retour sur investissement avec notre calculateur.",
+      "Adoptez une approche de plateforme : orchestration d’agents, automatisation de la conformité et infrastructure d’évaluation partagée."
+    ],
+    "roadmap": "Demander une feuille de route personnalisée à Zion →",
+    "network": "Réseau d’applications d’IA de Zion",
+    "ret": "Retour à l’annuaire des applications Zion",
+    "related": [
+      "Zion Tech Group — accueil",
+      "Analyseur de clauses contractuelles",
+      "Estimateur des coûts cloud",
+      "Calculateur de ROI de l’IA",
+      "Assistant de lecture des requêtes SQL",
+      "Rédacteur de journaux de modifications",
+      "Auditeur de conformité de l’IA",
+      "Orchestrateur d’agents IA"
+    ],
+    "guided": "Vous souhaitez être accompagné dans l’adoption ?",
+    "proposal": "Préparer votre proposition →",
+    "q": [
+      [
+        "Qualité des données : vos données sont-elles bien organisées et accessibles ?",
+        "Silos de données désorganisés",
+        "Quelques sources structurées",
+        "Flux de données gouvernés et documentés"
+      ],
+      [
+        "Compétences : quelle expertise interne avez-vous en IA et en apprentissage automatique ?",
+        "Aucune",
+        "Quelques personnes portent les initiatives",
+        "Équipe dédiée"
+      ],
+      [
+        "Infrastructure : quel est le niveau de maturité du cloud et des outils ?",
+        "Surtout des systèmes historiques sur site",
+        "Environnement hybride, avec un peu d’intégration et de livraison continues",
+        "Environnement cloud natif et automatisé"
+      ],
+      [
+        "Gouvernance : existe-t-il des règles d’utilisation de l’IA ?",
+        "Aucune",
+        "Consignes informelles",
+        "Politique officielle et comité de révision"
+      ],
+      [
+        "Cas d’usage : des possibilités à forte valeur ajoutée ont-elles été recensées ?",
+        "Pas encore",
+        "Quelques idées",
+        "Liste priorisée avec des responsables désignés"
+      ],
+      [
+        "Direction : les cadres dirigeants soutiennent-ils le projet ?",
+        "Direction sceptique",
+        "Direction intéressée",
+        "Direction qui soutient activement les initiatives"
+      ]
+    ]
+  },
+  "de": {
+    "suffix": "de",
+    "dir": "de",
+    "name": "Deutsch",
+    "title": "KI-Reifegradbewertung",
+    "desc": "Bewerten Sie die KI-Reife Ihrer Organisation in sechs Bereichen und erhalten Sie Empfehlungen für die nächsten Schritte.",
+    "intro": "Sechs Fragen, ein Ergebnis und praktische Empfehlungen für den Einstieg. Ein kostenloses Werkzeug von",
+    "language": "Sprache der Bewertung",
+    "reset": "Ein Sprachwechsel setzt Ihre Antworten zurück.",
+    "button": "Mein Ergebnis anzeigen",
+    "score": "KI-Reifegrad",
+    "next": "Empfohlener nächster Schritt",
+    "stages": [
+      "Erkundung",
+      "Aufbau",
+      "Skalierung"
+    ],
+    "tips": [
+      "Beginnen Sie mit Schulungen und einem risikoarmen Pilotprojekt, etwa zum Sortieren von E-Mails oder für Besprechungsnotizen.",
+      "Formalisieren Sie die Governance, wählen Sie 2 bis 3 vorgemerkte Anwendungsfälle und messen Sie den Ertrag mit unserem Rechner.",
+      "Setzen Sie auf einen Plattformansatz: Orchestrierung von Agenten, automatisierte Compliance und gemeinsame Bewertungsinfrastruktur."
+    ],
+    "roadmap": "Einen individuellen Fahrplan bei Zion anfragen →",
+    "network": "KI-App-Netzwerk von Zion",
+    "ret": "Zurück zum Verzeichnis des Zion-App-Netzwerks",
+    "related": [
+      "Zion Tech Group — Startseite",
+      "Prüfung von Vertragsklauseln",
+      "Schätzung von Cloud-Kosten",
+      "ROI-Rechner für KI",
+      "Erklärung von SQL-Abfragen",
+      "Generator für Änderungsprotokolle",
+      "KI-Compliance-Prüfung",
+      "Orchestrierung von KI-Agenten"
+    ],
+    "guided": "Möchten Sie Unterstützung bei der Einführung?",
+    "proposal": "Ihr Angebot vorbereiten →",
+    "q": [
+      [
+        "Datenqualität: Wie gut sind Ihre Daten organisiert und zugänglich?",
+        "Unübersichtliche Datensilos",
+        "Einige strukturierte Datenquellen",
+        "Geregelte und dokumentierte Datenflüsse"
+      ],
+      [
+        "Kompetenzen: Welche interne Erfahrung mit KI und maschinellem Lernen gibt es?",
+        "Keine",
+        "Einige treibende Personen",
+        "Eigenes Team"
+      ],
+      [
+        "Infrastruktur: Wie ausgereift sind Cloud-Nutzung und Werkzeuge?",
+        "Überwiegend lokale Altsysteme",
+        "Hybrid, teilweise kontinuierliche Integration und Bereitstellung",
+        "Cloudnativ und automatisiert"
+      ],
+      [
+        "Governance: Gibt es Regeln für den Einsatz von KI?",
+        "Keine",
+        "Informelle Leitlinien",
+        "Formelle Richtlinie und Prüfgremium"
+      ],
+      [
+        "Anwendungsfälle: Haben Sie wertvolle Einsatzmöglichkeiten für KI ermittelt?",
+        "Noch nicht",
+        "Einige Ideen",
+        "Priorisierte Liste mit Verantwortlichen"
+      ],
+      [
+        "Führung: Gibt es Rückhalt durch die Unternehmensleitung?",
+        "Skeptische Leitung",
+        "Interessierte Leitung",
+        "Leitung unterstützt Vorhaben aktiv"
+      ]
+    ]
+  }
+}

@@ -6,16 +6,23 @@ Scored AI readiness questionnaire with a personalized adoption roadmap — part 
 - 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
 - 📞 Discovery call: https://ziontechgroup.com/discovery/
 
+## Language routes
+
+These are the static Pages routes for this repository. The English root stays the default.
+
+| Language | Path under `/ai-readiness-assessment/` |
+| --- | --- |
+| English | `./` |
+| Português (Brasil) | `index-pt-br.html` |
+| Español | `index-es.html` |
+| Français | `index-fr.html` |
+| Deutsch | `index-de.html` |
+
 ## What it does
 
-Answer a structured questionnaire across strategy, data, talent, infrastructure and governance — get a scored readiness report with a prioritized AI adoption roadmap.
+Six questions produce a 0–100% readiness score and one recommended next step across three stages. Answers are scored in the browser; the page neither stores nor submits them. The existing optional planning links go to Zion's configurator. Changing language reloads the assessment and clears the answers.
 
-## Key features
-
-- **Weighted scoring** across 5 AI maturity dimensions.
-- **Gap analysis** — see exactly where you fall behind peers.
-- **Adoption roadmap** — sequenced next steps with effort estimates.
-- **Shareable report** — export for leadership buy-in.
+Edit `scripts/locales.json`, then run `node scripts/build.mjs`. Check generated HTML with `node scripts/build.mjs --check`. The Chromium QA in `tests/readiness_browser.py` exercises fictional answers, keyboard navigation, mobile and desktop layouts, localized routing and no network requests while scoring.
 
 ## Zion App Network (related apps)
 
