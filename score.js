@@ -9,4 +9,6 @@ document.getElementById('score-button').addEventListener('click', () => {
   document.getElementById('stage').textContent = copy.dataset.stage;
   document.getElementById('recommendation').textContent = copy.textContent;
   document.getElementById('r').hidden = false;
+  const status = document.getElementById('score-status');
+  status.textContent = `${status.dataset.label}: ${pct}% — ${copy.dataset.stage}. ${status.dataset.next}: ${copy.textContent}`;
 });

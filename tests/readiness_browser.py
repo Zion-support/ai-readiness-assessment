@@ -70,6 +70,10 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(ret.get_attribute("href"), destination)
                         self.assertEqual(ret.get_attribute("hreflang"), lang)
                         self.assertEqual(page.locator("#r").is_visible(), False)
+                        status = page.get_by_role("status")
+                        self.assertEqual(status.count(), 1)
+                        self.assertFalse(status.evaluate("e => !!e.closest('[hidden]')"))
+                        self.assertEqual(status.text_content(), "")
                         before_scoring = list(requests)
                         for values, total, tier in CASES:
                             for index, value in enumerate(map(int, values)):
@@ -91,6 +95,7 @@ class ReadinessTests(unittest.TestCase):
                             self.assertEqual(page.locator("#stage").inner_text(), loc["stages"][tier])
                             self.assertEqual(page.locator("#recommendation").inner_text(), loc["tips"][tier])
                             self.assertTrue(button.evaluate("e => e === document.activeElement"))
+                            self.assertEqual(status.text_content(), f"{loc['score']}: {total}% — {loc['stages'][tier]}. {loc['next']}: {loc['tips'][tier]}")
                         self.assertEqual(requests, before_scoring)
                         self.assertTrue(all(m == "GET" and u.startswith(base) for m, u in requests), requests)
                         self.assertEqual(context.storage_state()["origins"], [])
