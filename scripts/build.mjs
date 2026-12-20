@@ -4,10 +4,11 @@ const locales = JSON.parse(readFileSync(new URL('./locales.json', import.meta.ur
 const base = 'https://ziontechgroup.com/ai-readiness-assessment/';
 const appDirectory = 'https://ziontechgroup.com/zion-app-network/';
 const configurator = 'https://ziontechgroup.com/configurator/';
+const cloudEstimator = 'https://ziontechgroup.com/cloud-cost-estimator/';
 const relatedUrls = [
   'https://ziontechgroup.com/',
   'https://ziontechgroup.com/contract-clause-reviewer/',
-  'https://ziontechgroup.com/cloud-cost-estimator/',
+  cloudEstimator,
   'https://ziontechgroup.com/roi-calculator/',
   'https://ziontechgroup.com/sql-query-explainer/',
   'https://ziontechgroup.com/changelog-writer/',
@@ -29,7 +30,12 @@ function render(lang, loc) {
     '<label for="q' + i + '">' + (i + 1) + '. ' + escape(label) + '</label>\n' +
     '<select id="q' + i + '">' + options.map((option, n) =>
       '<option value="' + (n + 1) + '">' + escape(option) + '</option>').join('') + '</select>').join('\n');
-  const links = relatedUrls.map((href, i) => '<li><a href="' + href + '">' + escape(loc.related[i]) + '</a></li>').join('\n');
+  const links = relatedUrls.map((href, i) => {
+    const localizedEstimator = href === cloudEstimator && loc.suffix;
+    const target = localizedEstimator ? href + route(loc) + '#estimator-title' : href;
+    const targetLanguage = localizedEstimator ? ' hreflang="' + lang + '"' : '';
+    return '<li><a href="' + target + '"' + targetLanguage + '>' + escape(loc.related[i]) + '</a></li>';
+  }).join('\n');
   const stages = loc.stages.map((stage, i) =>
     '<span data-tier="' + i + '" data-stage="' + escape(stage) + '">' +
     escape(loc.tips[i]) + '</span>').join('\n');

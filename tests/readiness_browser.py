@@ -108,6 +108,26 @@ class ReadinessTests(unittest.TestCase):
                         ret.press("Enter")
                         page.wait_for_url(destination)
                         page.go_back(wait_until="networkidle")
+                        estimator = PUBLIC + "/cloud-cost-estimator/" + path(loc)
+                        target_url = estimator + ("#estimator-title" if loc["suffix"] else "")
+                        previous = page.get_by_role("link", name=loc["related"][1], exact=True)
+                        tool = page.get_by_role("link", name=loc["related"][2], exact=True)
+                        self.assertEqual(tool.get_attribute("href"), target_url)
+                        self.assertEqual(tool.get_attribute("hreflang"), lang if loc["suffix"] else None)
+                        page.route(estimator, lambda route: route.fulfill(
+                            status=200, content_type="text/html",
+                            body=f'<!doctype html><html lang="{lang}"><h1 id="estimator-title" tabindex="-1">Estimator fixture</h1></html>',
+                        ))
+                        previous.press("Tab")
+                        self.assertTrue(tool.evaluate("e => e === document.activeElement"))
+                        page.keyboard.press("Enter")
+                        page.wait_for_url(target_url)
+                        page.get_by_role("heading", name="Estimator fixture").wait_for()
+                        self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                        if loc["suffix"]:
+                            page.wait_for_function("document.activeElement?.id === 'estimator-title'")
+                        page.go_back(wait_until="networkidle")
+                        print(f"{lang} {width}px: fictional scoring unchanged; estimator link Tab/Enter OK")
                         for lang2, loc2 in LOCALES.items():
                             link = page.locator(f'nav a[hreflang="{lang2}"]')
                             self.assertEqual(link.evaluate("e => e.href"), base + path(loc2))
