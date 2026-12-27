@@ -61,6 +61,16 @@ class ReadinessTests(unittest.TestCase):
                     self.assertEqual(html.count(f'<a href="{href}" hreflang="{language}">{label}</a>'), 1)
                 self.assertEqual([loc["roadmap"], loc["proposal"]], labels[lang])
 
+    def test_related_roi_link_keeps_native_locale(self):
+        root = PUBLIC + "/roi-calculator/"
+        expected = {"en":"", "pt-BR":"pt/", "es":"es/", "fr":"fr/", "de":"de/"}
+        for lang, loc in LOCALES.items():
+            with self.subTest(lang=lang):
+                html = (ROOT / (path(loc) or "index.html")).read_text()
+                attrs = "" if lang == "en" else f' hreflang="{lang}"'
+                links = re.findall(r'<a href="(https://ziontechgroup\.com/roi-calculator/[^"]*)"([^>]*)>([^<]+)</a>', html)
+                self.assertEqual(links, [(root + expected[lang], attrs, loc["related"][3])])
+
     def test_legacy_configurator_refresh_is_not_a_proposal(self):
         # This is a regression fixture of the observed public shell, not a live delivery test.
         shell = """<!DOCTYPE html>
@@ -188,6 +198,22 @@ class ReadinessTests(unittest.TestCase):
                             page.wait_for_function("document.activeElement?.id === 'estimator-title'")
                         page.go_back(wait_until="networkidle")
                         print(f"{lang} {width}px: fictional scoring unchanged; estimator link Tab/Enter OK")
+                        roi = PUBLIC + "/roi-calculator/" + (loc["dir"] + "/" if loc["suffix"] else "")
+                        roi_link = page.get_by_role("link", name=loc["related"][3], exact=True)
+                        self.assertEqual(roi_link.get_attribute("href"), roi)
+                        self.assertEqual(roi_link.get_attribute("hreflang"), lang if loc["suffix"] else None)
+                        page.route(roi, lambda route: route.fulfill(
+                            status=200, content_type="text/html",
+                            body=f'<!doctype html><html lang="{lang}"><head><link rel="canonical" href="{roi}"></head><main><h1>ROI fixture</h1></main></html>',
+                        ))
+                        tool.press("Tab")
+                        self.assertTrue(roi_link.evaluate("e => e === document.activeElement"))
+                        page.keyboard.press("Enter")
+                        page.wait_for_url(roi)
+                        self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                        self.assertEqual(page.locator("link[rel=canonical]").get_attribute("href"), roi)
+                        page.go_back(wait_until="networkidle")
+                        print(f"{lang} {width}px: native ROI link via Tab/Enter")
                         # Stub only the independently verified direct destinations; no form or input.
                         page.route(discovery, lambda route: route.fulfill(
                             status=200, content_type="text/html",
@@ -213,7 +239,7 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(page.locator("html").get_attribute("lang"), plans_lang)
                         self.assertEqual(page.locator("link[rel=canonical]").get_attribute("href"), plans)
                         page.go_back(wait_until="networkidle")
-                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u in (destination, estimator, discovery, plans)) for m, u in requests), requests)
+                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u in (destination, estimator, roi, discovery, plans)) for m, u in requests), requests)
                         self.assertFalse(any(u == PUBLIC + "/configurator/" for _, u in requests))
                         print(f"{lang} {width}px: Discovery native #dq, Plans destination language, no legacy redirect")
                         for lang2, loc2 in LOCALES.items():
