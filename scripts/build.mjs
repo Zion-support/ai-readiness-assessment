@@ -5,11 +5,12 @@ const base = 'https://ziontechgroup.com/ai-readiness-assessment/';
 const appDirectory = 'https://ziontechgroup.com/zion-app-network/';
 const site = 'https://ziontechgroup.com';
 const cloudEstimator = 'https://ziontechgroup.com/cloud-cost-estimator/';
+const roiCalculator = site + '/roi-calculator/';
 const relatedUrls = [
   'https://ziontechgroup.com/',
   'https://ziontechgroup.com/contract-clause-reviewer/',
   cloudEstimator,
-  'https://ziontechgroup.com/roi-calculator/',
+  roiCalculator,
   'https://ziontechgroup.com/sql-query-explainer/',
   'https://ziontechgroup.com/changelog-writer/',
   'https://compliance.ziontechgroup.com/',
@@ -36,8 +37,9 @@ function render(lang, loc) {
       '<option value="' + (n + 1) + '">' + escape(option) + '</option>').join('') + '</select>').join('\n');
   const links = relatedUrls.map((href, i) => {
     const localizedEstimator = href === cloudEstimator && loc.suffix;
-    const target = localizedEstimator ? href + route(loc) + '#estimator-title' : href;
-    const targetLanguage = localizedEstimator ? ' hreflang="' + lang + '"' : '';
+    const localizedRoi = href === roiCalculator && loc.suffix;
+    const target = localizedEstimator ? href + route(loc) + '#estimator-title' : localizedRoi ? href + loc.dir + '/' : href;
+    const targetLanguage = localizedEstimator || localizedRoi ? ' hreflang="' + lang + '"' : '';
     return '<li><a href="' + target + '"' + targetLanguage + '>' + escape(loc.related[i]) + '</a></li>';
   }).join('\n');
   const stages = loc.stages.map((stage, i) =>
