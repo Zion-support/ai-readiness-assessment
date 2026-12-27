@@ -47,15 +47,56 @@ def path(locale):
 
 
 class ReadinessTests(unittest.TestCase):
-    def test_configurator_language_disclosure(self):
-        labels = {"en": ["Get a tailored roadmap from Zion →", "Build your proposal →"],"pt-BR": ["Solicitar um plano de adoção personalizado à Zion (em inglês) →", "Montar sua proposta (em inglês) →"],"es": ["Solicitar una hoja de ruta personalizada a Zion (en inglés) →", "Preparar su propuesta (en inglés) →"],"fr": ["Demander une feuille de route personnalisée à Zion (en anglais) →", "Préparer votre proposition (en anglais) →"],"de": ["Einen individuellen Fahrplan bei Zion anfragen (auf Englisch) →", "Ihr Angebot vorbereiten (auf Englisch) →"]}
+    def test_direct_discovery_and_plans_language_contract(self):
+        labels = {"en":["Explore free online Discovery →","View plans and pricing →"],"pt-BR":["Explorar o Discovery online gratuito →","Ver planos e preços →"],"es":["Explorar el Discovery gratuito en línea →","Ver planes y precios (en inglés) →"],"fr":["Découvrir le Discovery gratuit en ligne →","Voir les offres et tarifs (en anglais) →"],"de":["Kostenloses Online-Discovery erkunden →","Tarife und Preise ansehen (auf Englisch) →"]}
+        discoveries = {"en":"/en/discovery/","pt-BR":"/discovery/","es":"/es/discovery/","fr":"/fr/discovery/","de":"/de/discovery/"}
         for lang, loc in LOCALES.items():
             with self.subTest(lang=lang):
                 html = (ROOT / (path(loc) or "index.html")).read_text()
-                links = re.findall(r'<a href="https://ziontechgroup\.com/configurator/"([^>]*)>([^<]+)</a>', html)
-                attrs = '' if lang == 'en' else ' hreflang="en"'
-                self.assertEqual(links, [(attrs, label) for label in labels[lang]])
+                self.assertNotIn(PUBLIC + "/configurator/", html)
+                hrefs = [PUBLIC + discoveries[lang] + "#dq",
+                         PUBLIC + ("/plans/" if lang == "pt-BR" else "/en/plans/")]
+                langs = [lang, "pt-BR" if lang == "pt-BR" else "en"]
+                for href, language, label in zip(hrefs, langs, labels[lang]):
+                    self.assertEqual(html.count(f'<a href="{href}" hreflang="{language}">{label}</a>'), 1)
                 self.assertEqual([loc["roadmap"], loc["proposal"]], labels[lang])
+
+    def test_legacy_configurator_refresh_is_not_a_proposal(self):
+        # This is a regression fixture of the observed public shell, not a live delivery test.
+        shell = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Configurator · Zion Tech Group</title>
+  <link rel="canonical" href="https://ziontechgroup.com/plans/">
+  <meta http-equiv="refresh" content="0; url=/plans/">
+  <style>body{font-family:system-ui;background:#0b1220;color:#e6f0ff;max-width:720px;margin:0 auto;padding:48px 24px}a{color:#a78bfa}</style>
+</head>
+<body>
+  <p>No proposal widget. Live prices: <a href="/plans/">/plans/</a></p>
+</body>
+</html>
+"""
+        old, target = PUBLIC + "/configurator/", PUBLIC + "/plans/"
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page()
+            requests = []
+            def legacy_route(route):
+                requests.append((route.request.method, route.request.url))
+                if route.request.method != "GET":
+                    return route.abort()
+                if route.request.url == old:
+                    return route.fulfill(status=200, content_type="text/html", body=shell)
+                if route.request.url == target:
+                    return route.fulfill(status=200, content_type="text/html", body='<!doctype html><html lang="pt-BR"><h1>Planos</h1></html>')
+                return route.abort()
+            page.route("**/*", legacy_route)
+            page.goto(old)
+            page.wait_for_url(target)
+            self.assertEqual(page.locator("html").get_attribute("lang"), "pt-BR")
+            self.assertEqual(requests, [("GET", old), ("GET", target)])
+            browser.close()
 
     def test_locales_score_locally_and_keep_keyboard_paths(self):
         with serve() as base, sync_playwright() as pw:
@@ -113,10 +154,14 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(context.cookies(), [])
                         page.keyboard.press("Tab")
                         self.assertTrue(page.get_by_role("link", name=loc["roadmap"]).evaluate("e => e === document.activeElement"))
-                        configurator = PUBLIC + "/configurator/"
-                        for link in (page.locator("#r a"), page.locator(".net a[href='" + configurator + "']")):
-                            self.assertEqual(link.get_attribute("href"), configurator)
-                            self.assertEqual(link.get_attribute("hreflang"), None if lang == "en" else "en")
+                        discovery = PUBLIC + ("" if lang == "pt-BR" else "/" + lang) + "/discovery/"
+                        plans = PUBLIC + ("/plans/" if lang == "pt-BR" else "/en/plans/")
+                        plans_lang = "pt-BR" if lang == "pt-BR" else "en"
+                        self.assertEqual(page.locator("#r a").get_attribute("href"), discovery + "#dq")
+                        self.assertEqual(page.locator("#r a").get_attribute("hreflang"), lang)
+                        plans_link = page.locator(".net a[href='" + plans + "']")
+                        self.assertEqual(plans_link.get_attribute("hreflang"), plans_lang)
+                        self.assertEqual(page.locator("a[href='" + PUBLIC + "/configurator/']").count(), 0)
                         page.keyboard.press("Tab")
                         self.assertTrue(ret.evaluate("e => e === document.activeElement"))
                         page.route(destination, lambda route: route.fulfill(status=200, content_type="text/plain", body="Directory destination fixture"))
@@ -143,25 +188,34 @@ class ReadinessTests(unittest.TestCase):
                             page.wait_for_function("document.activeElement?.id === 'estimator-title'")
                         page.go_back(wait_until="networkidle")
                         print(f"{lang} {width}px: fictional scoring unchanged; estimator link Tab/Enter OK")
-                        page.route(configurator, lambda route: route.fulfill(
+                        # Stub only the independently verified direct destinations; no form or input.
+                        page.route(discovery, lambda route: route.fulfill(
                             status=200, content_type="text/html",
-                            body='<!doctype html><html lang="en"><title>Configurator fixture</title><h1>Configurator</h1></html>',
+                            body=f'<!doctype html><html lang="{lang}"><head><link rel="canonical" href="{discovery}"></head><main><h1>Discovery fixture</h1><section id="dq"><h2>Discovery priorities</h2></section></main></html>',
+                        ))
+                        page.route(plans, lambda route: route.fulfill(
+                            status=200, content_type="text/html",
+                            body=f'<!doctype html><html lang="{plans_lang}"><head><link rel="canonical" href="{plans}"></head><main><h1>Plans fixture</h1></main></html>',
                         ))
                         page.get_by_role("button", name=loc["button"], exact=True).press("Enter")
                         page.keyboard.press("Tab")
                         roadmap = page.get_by_role("link", name=loc["roadmap"], exact=True)
                         self.assertTrue(roadmap.evaluate("e => e === document.activeElement"))
                         page.keyboard.press("Enter")
-                        page.wait_for_url(configurator)
-                        self.assertEqual(page.locator("html").get_attribute("lang"), "en")
+                        page.wait_for_url(discovery + "#dq")
+                        self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                        self.assertEqual(page.locator("link[rel=canonical]").get_attribute("href"), discovery)
+                        self.assertEqual(page.locator("#dq").count(), 1)
                         page.go_back(wait_until="networkidle")
                         proposal = page.get_by_role("link", name=loc["proposal"], exact=True)
                         proposal.press("Enter")
-                        page.wait_for_url(configurator)
-                        self.assertEqual(page.locator("html").get_attribute("lang"), "en")
+                        page.wait_for_url(plans)
+                        self.assertEqual(page.locator("html").get_attribute("lang"), plans_lang)
+                        self.assertEqual(page.locator("link[rel=canonical]").get_attribute("href"), plans)
                         page.go_back(wait_until="networkidle")
-                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u in (destination, estimator, configurator)) for m, u in requests), requests)
-                        print(f"{lang} {width}px: both Configurator CTAs activate the disclosed English destination")
+                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u in (destination, estimator, discovery, plans)) for m, u in requests), requests)
+                        self.assertFalse(any(u == PUBLIC + "/configurator/" for _, u in requests))
+                        print(f"{lang} {width}px: Discovery native #dq, Plans destination language, no legacy redirect")
                         for lang2, loc2 in LOCALES.items():
                             link = page.locator(f'nav a[hreflang="{lang2}"]')
                             self.assertEqual(link.evaluate("e => e.href"), base + path(loc2))
