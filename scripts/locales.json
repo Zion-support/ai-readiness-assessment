@@ -73,7 +73,8 @@
         "Interested",
         "Actively sponsoring initiatives"
       ]
-    ]
+    ],
+    "governanceGuide": "For the governance question, review evidence needed before an AI pilot (not approval or certification)."
   },
   "pt-BR": {
     "suffix": "pt-br",
@@ -149,7 +150,8 @@
         "Liderança interessada",
         "Liderança apoia ativamente as iniciativas"
       ]
-    ]
+    ],
+    "governanceGuide": "Para a questão de governança, revise as evidências necessárias antes de um piloto de IA (sem aprovação ou certificação)."
   },
   "es": {
     "suffix": "es",
@@ -225,7 +227,8 @@
         "Dirección interesada",
         "Dirección que apoya activamente las iniciativas"
       ]
-    ]
+    ],
+    "governanceGuide": "Para la pregunta sobre gobernanza, revisa las evidencias necesarias antes de un piloto de IA (no equivale a aprobación ni certificación)."
   },
   "fr": {
     "suffix": "fr",
@@ -301,7 +304,8 @@
         "Direction intéressée",
         "Direction qui soutient activement les initiatives"
       ]
-    ]
+    ],
+    "governanceGuide": "Pour la question de gouvernance, examinez les éléments de preuve nécessaires avant un pilote IA (sans approbation ni certification)."
   },
   "de": {
     "suffix": "de",
@@ -377,6 +381,7 @@
         "Interessierte Leitung",
         "Leitung unterstützt Vorhaben aktiv"
       ]
-    ]
+    ],
+    "governanceGuide": "Zur Governance-Frage: Prüfen Sie die erforderlichen Nachweise vor einem KI-Pilotprojekt (keine Freigabe oder Zertifizierung)."
   }
 }
