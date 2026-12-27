@@ -21,6 +21,8 @@ const route = (loc) => loc.suffix ? file(loc) : '';
 const css = "body{margin:0;background:#080b16;color:#f8fafc;font:16px/1.6 system-ui,sans-serif}a{color:#b9a4f7;text-decoration:none}.wrap{max-width:900px;margin:auto;padding:24px}.brand{font-size:20px;font-weight:850;background:linear-gradient(90deg,#a78bfa,#f0abfc);background-clip:text;color:transparent}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em}label{display:block;margin:16px 0 6px;font-size:15px}select{width:100%;padding:11px;border-radius:9px;border:1px solid #26324d;background:#0e1528;color:#fff;box-sizing:border-box}button{margin-top:22px;padding:12px 20px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:750;cursor:pointer}.r{margin-top:22px;background:#0c1222;border:1px solid #26324d;border-radius:12px;padding:20px}.score{font-size:44px;font-weight:800;color:#f0abfc}.net{border-top:1px solid #26324d;margin-top:50px;padding-top:26px;color:#aab6d0}.net li{margin:6px 0}[hidden]{display:none!important}.lang-list{display:flex;gap:8px 16px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 8px}.lang-list [aria-current=page]{font-weight:750;text-decoration:underline}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}.directory-return{text-decoration:underline}";
 
 function render(lang, loc) {
+  // The published configurator is English-only; localized copy discloses this.
+  const configuratorAttrs = lang === 'en' ? '' : ' hreflang="en"';
   const alternate = Object.entries(locales).map(([code, sibling]) =>
     '<link rel="alternate" hreflang="' + code + '" href="' + base + route(sibling) + '">').join('\n');
   const navigation = Object.entries(locales).map(([code, sibling]) =>
@@ -72,7 +74,7 @@ function render(lang, loc) {
     '<div class="r" id="r" hidden>',
     '<p>' + escape(loc.score) + ': <span class="score" id="percent"></span> — <b id="stage"></b></p>',
     '<p style="color:#aab6d0">' + escape(loc.next) + ': <span id="recommendation"></span></p>',
-    '<p><a href="' + configurator + '">' + escape(loc.roadmap) + '</a></p>',
+    '<p><a href="' + configurator + '"' + configuratorAttrs + '>' + escape(loc.roadmap) + '</a></p>',
     '</div>',
     '<template id="recommendations">',
     stages,
@@ -83,7 +85,7 @@ function render(lang, loc) {
     '<ul>',
     links,
     '</ul>',
-    '<p>' + escape(loc.guided) + ' <a href="' + configurator + '">' + escape(loc.proposal) + '</a></p>',
+    '<p>' + escape(loc.guided) + ' <a href="' + configurator + '"' + configuratorAttrs + '>' + escape(loc.proposal) + '</a></p>',
     '</div>',
     '<p style="color:#8793ac;margin-top:30px">© 2026 Zion Tech Group</p>',
     '</main>',
