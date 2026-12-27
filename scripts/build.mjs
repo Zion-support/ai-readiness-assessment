@@ -24,6 +24,7 @@ const css = "body{margin:0;background:#080b16;color:#f8fafc;font:16px/1.6 system
 function render(lang, loc) {
   // The legacy configurator is a meta-refresh to Portuguese Plans, not a proposal tool.
   const discovery = site + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/#dq';
+  const governance = site + '/ai-compliance-auditor/' + (lang === 'en' ? '' : loc.dir + '/') + '#review';
   const plans = site + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
   const plansLang = lang === 'pt-BR' ? 'pt-BR' : 'en';
   const alternate = Object.entries(locales).map(([code, sibling]) =>
@@ -83,6 +84,7 @@ function render(lang, loc) {
     '<template id="recommendations">',
     stages,
     '</template>',
+    '<p><a id="governance-evidence-link" href="' + governance + '" hreflang="' + lang + '">' + escape(loc.governanceGuide) + '</a></p>',
     '<div class="net">',
     '<h2>' + escape(loc.network) + '</h2>',
     '<p><a class="directory-return" href="' + appDirectory + 'directory-' + loc.dir + '.html" hreflang="' + lang + '">' + escape(loc.ret) + '</a></p>',

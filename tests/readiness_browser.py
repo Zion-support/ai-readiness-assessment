@@ -71,6 +71,67 @@ class ReadinessTests(unittest.TestCase):
                 links = re.findall(r'<a href="(https://ziontechgroup\.com/roi-calculator/[^"]*)"([^>]*)>([^<]+)</a>', html)
                 self.assertEqual(links, [(root + expected[lang], attrs, loc["related"][3])])
 
+    def test_governance_guide_native_static_contract(self):
+        labels = {"en":"For the governance question, review evidence needed before an AI pilot (not approval or certification).","pt-BR":"Para a questão de governança, revise as evidências necessárias antes de um piloto de IA (sem aprovação ou certificação).","es":"Para la pregunta sobre gobernanza, revisa las evidencias necesarias antes de un piloto de IA (no equivale a aprobación ni certificación).","fr":"Pour la question de gouvernance, examinez les éléments de preuve nécessaires avant un pilote IA (sans approbation ni certification).","de":"Zur Governance-Frage: Prüfen Sie die erforderlichen Nachweise vor einem KI-Pilotprojekt (keine Freigabe oder Zertifizierung)."}
+        routes = {"en":"", "pt-BR":"pt/", "es":"es/", "fr":"fr/", "de":"de/"}
+        for lang, loc in LOCALES.items():
+            with self.subTest(lang=lang):
+                html = (ROOT / (path(loc) or "index.html")).read_text()
+                target = PUBLIC + "/ai-compliance-auditor/" + routes[lang] + "#review"
+                link = f'<a id="governance-evidence-link" href="{target}" hreflang="{lang}">{labels[lang]}</a>'
+                self.assertEqual(html.count(link), 1)
+                self.assertEqual(html.count('id="governance-evidence-link"'), 1)
+                self.assertIn(f'</template>\n<p>{link}</p>\n<div class="net">', html)
+
+    def test_governance_guide_keyboard_without_scoring(self):
+        routes = {"en":"", "pt-BR":"pt/", "es":"es/", "fr":"fr/", "de":"de/"}
+        with serve() as base, sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for width in (390, 1366):
+                for lang, loc in LOCALES.items():
+                    with self.subTest(width=width, lang=lang):
+                        context = browser.new_context(viewport={"width": width, "height": 740})
+                        page = context.new_page()
+                        requests = []
+                        page.on("request", lambda request: requests.append((request.method, request.url)))
+                        destination = PUBLIC + "/ai-compliance-auditor/" + routes[lang]
+                        def handle(route):
+                            if route.request.method != "GET":
+                                return route.abort()
+                            if route.request.url.startswith(base):
+                                return route.continue_()
+                            if route.request.url == destination:
+                                # Match the independently observed focusable form and unchecked checklist defaults.
+                                checkboxes = '<input type="checkbox">' * 4
+                                return route.fulfill(status=200, content_type="text/html",
+                                    body=f'<!doctype html><html lang="{lang}"><head><link rel="canonical" href="{destination}"></head><main><h1>AI pilot evidence fixture</h1><form id="review" method="dialog" tabindex="-1">{checkboxes}</form></main></html>')
+                            return route.abort()
+                        page.route("**/*", handle)
+                        self.assertEqual(page.goto(base + path(loc), wait_until="networkidle").status, 200)
+                        values = lambda: page.locator("#qs select").evaluate_all("els => els.map(e => e.value)")
+                        self.assertEqual(values(), ["1"] * 6)
+                        self.assertFalse(page.locator("#r").is_visible())
+                        page.locator("#score-button").press("Tab")
+                        link = page.locator("#governance-evidence-link:focus")
+                        self.assertEqual(link.count(), 1)
+                        self.assertEqual(link.get_attribute("href"), destination + "#review")
+                        self.assertEqual(link.get_attribute("hreflang"), lang)
+                        self.assertEqual(values(), ["1"] * 6)
+                        self.assertFalse(page.locator("#r").is_visible())
+                        page.keyboard.press("Enter")
+                        page.wait_for_url(destination + "#review")
+                        page.wait_for_function("document.activeElement?.id === 'review'")
+                        self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                        self.assertEqual(page.locator('link[rel=canonical]').get_attribute("href"), destination)
+                        self.assertEqual(page.locator("#review input[type=checkbox]").count(), 4)
+                        self.assertEqual(page.locator("#review input:checked").count(), 0)
+                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u == destination) for m, u in requests), requests)
+                        self.assertEqual(context.storage_state()["origins"], [])
+                        self.assertEqual(context.cookies(), [])
+                        print(f"{lang} {width}px: native governance evidence keyboard, defaults and approval boundary preserved")
+                        context.close()
+            browser.close()
+
     def test_legacy_configurator_refresh_is_not_a_proposal(self):
         # This is a regression fixture of the observed public shell, not a live delivery test.
         shell = """<!DOCTYPE html>
@@ -172,6 +233,8 @@ class ReadinessTests(unittest.TestCase):
                         plans_link = page.locator(".net a[href='" + plans + "']")
                         self.assertEqual(plans_link.get_attribute("hreflang"), plans_lang)
                         self.assertEqual(page.locator("a[href='" + PUBLIC + "/configurator/']").count(), 0)
+                        page.keyboard.press("Tab")
+                        self.assertEqual(page.locator("#governance-evidence-link:focus").count(), 1)
                         page.keyboard.press("Tab")
                         self.assertTrue(ret.evaluate("e => e === document.activeElement"))
                         page.route(destination, lambda route: route.fulfill(status=200, content_type="text/plain", body="Directory destination fixture"))
