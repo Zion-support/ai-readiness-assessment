@@ -17,8 +17,37 @@ PUBLIC = "https://ziontechgroup.com"
 LOCALES = json.loads((ROOT / "scripts" / "locales.json").read_text())
 CASES = [
     ("111111", 0, 0), ("331111", 33, 0), ("332111", 42, 1),
-    ("333311", 67, 1), ("333321", 75, 2), ("333333", 100, 2),
+    ("333311", 67, 1), ("333321", 75, 2), ("333133", 83, 2), ("333333", 100, 2),
 ]
+
+
+BOUNDARY = {
+    "en": [
+        "Illustrative self-assessment across six AI readiness questions with one suggested next step.",
+        "Six self-reported answers, one illustrative score and a suggested next step. Free tool by",
+        "Review and deliberately choose all six answers; the initial selections are defaults, not verified facts. Each question has equal weight. For example, five highest answers and the lowest governance answer still give 83%; missing governance must be addressed before a pilot. A high score is not an audit, certification, compliance finding or implementation approval. Answers are scored locally in your browser and are not sent to Zion."
+    ],
+    "pt-BR": [
+        "Autoavaliação ilustrativa em seis questões de prontidão para IA, com uma sugestão de próximo passo.",
+        "Seis respostas autodeclaradas, uma pontuação ilustrativa e uma sugestão de próximo passo. Ferramenta gratuita da",
+        "Revise e escolha deliberadamente as seis respostas; as seleções iniciais são padrões, não fatos verificados. Cada questão tem o mesmo peso. Por exemplo, cinco respostas de maior pontuação e a resposta de menor pontuação em governança ainda resultam em 83%; a falta de governança deve ser tratada antes de um piloto. Uma pontuação alta não é auditoria, certificação, constatação de conformidade nem aprovação para implementação. As respostas são pontuadas localmente no navegador e não são enviadas à Zion."
+    ],
+    "es": [
+        "Autoevaluación orientativa mediante seis preguntas de preparación para la IA, con una sugerencia de siguiente paso.",
+        "Seis respuestas autodeclaradas, una puntuación orientativa y una sugerencia de siguiente paso. Herramienta gratuita de",
+        "Revise y elija deliberadamente las seis respuestas; las selecciones iniciales son valores predeterminados, no hechos verificados. Cada pregunta tiene el mismo peso. Por ejemplo, cinco respuestas de máxima puntuación y la de mínima puntuación en gobernanza todavía dan un 83%; la falta de gobernanza debe abordarse antes de un piloto. Una puntuación alta no es una auditoría, certificación, constatación de cumplimiento ni aprobación de implementación. Las respuestas se puntúan localmente en el navegador y no se envían a Zion."
+    ],
+    "fr": [
+        "Autoévaluation indicative en six questions sur la maturité en IA, avec une suggestion de prochaine étape.",
+        "Six réponses autodéclarées, un score indicatif et une proposition de prochaine étape. Un outil gratuit de",
+        "Relisez et choisissez délibérément les six réponses : les sélections initiales sont des valeurs par défaut, pas des faits vérifiés. Chaque question a le même poids. Par exemple, cinq réponses au niveau maximal et celle au niveau minimal pour la gouvernance donnent encore 83 % ; l’absence de gouvernance doit être traitée avant un pilote. Un score élevé ne constitue ni un audit, ni une certification, ni un constat de conformité, ni une autorisation de mise en œuvre. Les réponses sont notées localement dans votre navigateur et ne sont pas envoyées à Zion."
+    ],
+    "de": [
+        "Beispielhafte Selbstbewertung anhand von sechs Fragen zur KI-Reife mit einem vorgeschlagenen nächsten Schritt.",
+        "Sechs selbst angegebene Antworten, ein beispielhafter Wert und ein vorgeschlagener nächster Schritt. Ein kostenloses Werkzeug von",
+        "Prüfen und wählen Sie alle sechs Antworten bewusst aus; die anfänglichen Auswahlen sind Standardwerte, keine geprüften Tatsachen. Jede Frage hat dasselbe Gewicht. Beispielsweise ergeben fünf Höchstbewertungen und die niedrigste Governance-Bewertung immer noch 83 %; fehlende Governance muss vor einem Pilotprojekt geklärt werden. Ein hoher Wert ist weder ein Audit noch eine Zertifizierung, eine Feststellung der Konformität oder eine Umsetzungsfreigabe. Die Antworten werden lokal im Browser ausgewertet und nicht an Zion übermittelt."
+    ]
+}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -47,6 +76,17 @@ def path(locale):
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_self_assessment_boundary_static_contract(self):
+        for lang, loc in LOCALES.items():
+            with self.subTest(lang=lang):
+                desc, intro, note = BOUNDARY[lang]
+                html = (ROOT / (path(loc) or "index.html")).read_text()
+                self.assertEqual((loc["desc"], loc["intro"], loc["boundary"]), (desc, intro, note))
+                self.assertEqual(html.count(f'<p id="assessment-boundary">{note}</p>'), 1)
+                self.assertIn(f'<meta name="description" content="{desc}">', html)
+                self.assertIn(f'{intro} <a href="https://ziontechgroup.com">', html)
+                self.assertIn('id="score-button" aria-controls="r" aria-describedby="assessment-boundary"', html)
+
     def test_direct_discovery_and_plans_language_contract(self):
         labels = {"en":["Explore free online Discovery →","View plans and pricing →"],"pt-BR":["Explorar o Discovery online gratuito →","Ver planos e preços →"],"es":["Explorar el Discovery gratuito en línea →","Ver planes y precios (en inglés) →"],"fr":["Découvrir le Discovery gratuit en ligne →","Voir les offres et tarifs (en anglais) →"],"de":["Kostenloses Online-Discovery erkunden →","Tarife und Preise ansehen (auf Englisch) →"]}
         discoveries = {"en":"/en/discovery/","pt-BR":"/pt/discovery/","es":"/es/discovery/","fr":"/fr/discovery/","de":"/de/discovery/"}
@@ -116,6 +156,8 @@ class ReadinessTests(unittest.TestCase):
                             return route.abort()
                         page.route("**/*", handle)
                         self.assertEqual(page.goto(base + path(loc), wait_until="networkidle").status, 200)
+                        self.assertEqual(page.locator("#assessment-boundary").inner_text(), BOUNDARY[lang][2])
+                        self.assertEqual(page.locator("#score-button").get_attribute("aria-describedby"), "assessment-boundary")
                         values = lambda: page.locator("#qs select").evaluate_all("els => els.map(e => e.value)")
                         self.assertEqual(values(), ["1"] * 6)
                         self.assertFalse(page.locator("#r").is_visible())
@@ -222,6 +264,7 @@ class ReadinessTests(unittest.TestCase):
                             self.assertTrue(button.evaluate("e => e === document.activeElement"))
                             button.press("Enter")
                             self.assertTrue(page.locator("#r").is_visible())
+                            self.assertEqual(page.locator("#assessment-boundary").inner_text(), BOUNDARY[lang][2])
                             self.assertEqual(page.locator("#percent").inner_text(), f"{total}%")
                             self.assertEqual(page.locator("#stage").inner_text(), loc["stages"][tier])
                             self.assertEqual(page.locator("#recommendation").inner_text(), loc["tips"][tier])

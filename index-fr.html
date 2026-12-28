@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Évaluation de la maturité en IA | Zion Tech Group</title>
-<meta name="description" content="Évaluez la maturité de votre organisation en IA selon six dimensions et obtenez des pistes pour avancer.">
+<meta name="description" content="Autoévaluation indicative en six questions sur la maturité en IA, avec une suggestion de prochaine étape.">
 <link rel="canonical" href="https://ziontechgroup.com/ai-readiness-assessment/index-fr.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-readiness-assessment/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-readiness-assessment/index-pt-br.html">
@@ -19,7 +19,7 @@
 <main class="wrap">
 <a class="brand" href="https://ziontechgroup.com">Zion Tech Group</a>
 <h1>🧭 Évaluation de la maturité en IA</h1>
-<p style="color:#aab6d0">Six questions, un score et des pistes concrètes d’adoption. Un outil gratuit de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p style="color:#aab6d0">Six réponses autodéclarées, un score indicatif et une proposition de prochaine étape. Un outil gratuit de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <nav aria-label="Langue de l’évaluation" aria-describedby="locale-reset">
 <ul class="lang-list">
 <li><a href="./" lang="en" hreflang="en">English</a></li>
@@ -30,6 +30,7 @@
 </ul>
 <p id="locale-reset" style="color:#aab6d0">Changer de langue réinitialise vos réponses.</p>
 </nav>
+<p id="assessment-boundary">Relisez et choisissez délibérément les six réponses : les sélections initiales sont des valeurs par défaut, pas des faits vérifiés. Chaque question a le même poids. Par exemple, cinq réponses au niveau maximal et celle au niveau minimal pour la gouvernance donnent encore 83 % ; l’absence de gouvernance doit être traitée avant un pilote. Un score élevé ne constitue ni un audit, ni une certification, ni un constat de conformité, ni une autorisation de mise en œuvre. Les réponses sont notées localement dans votre navigateur et ne sont pas envoyées à Zion.</p>
 <div id="qs">
 <label for="q0">1. Qualité des données : vos données sont-elles bien organisées et accessibles ?</label>
 <select id="q0"><option value="1">Silos de données désorganisés</option><option value="2">Quelques sources structurées</option><option value="3">Flux de données gouvernés et documentés</option></select>
@@ -44,7 +45,7 @@
 <label for="q5">6. Direction : les cadres dirigeants soutiennent-ils le projet ?</label>
 <select id="q5"><option value="1">Direction sceptique</option><option value="2">Direction intéressée</option><option value="3">Direction qui soutient activement les initiatives</option></select>
 </div>
-<button type="button" id="score-button" aria-controls="r">Afficher mon score</button>
+<button type="button" id="score-button" aria-controls="r" aria-describedby="assessment-boundary">Afficher mon score</button>
 <p id="score-status" class="sr-only" role="status" aria-atomic="true" data-label="Score de maturité" data-next="Prochaine étape recommandée"></p>
 <div class="r" id="r" hidden>
 <p>Score de maturité: <span class="score" id="percent"></span> — <b id="stage"></b></p>

@@ -4,8 +4,8 @@
     "dir": "en",
     "name": "English",
     "title": "AI Readiness Assessment",
-    "desc": "Score your organization's AI readiness across 6 dimensions and get a roadmap.",
-    "intro": "Six questions, one score, a practical adoption roadmap. Free tool by",
+    "desc": "Illustrative self-assessment across six AI readiness questions with one suggested next step.",
+    "intro": "Six self-reported answers, one illustrative score and a suggested next step. Free tool by",
     "language": "Assessment language",
     "reset": "Changing language resets your answers.",
     "button": "Get my score",
@@ -74,15 +74,16 @@
         "Actively sponsoring initiatives"
       ]
     ],
-    "governanceGuide": "For the governance question, review evidence needed before an AI pilot (not approval or certification)."
+    "governanceGuide": "For the governance question, review evidence needed before an AI pilot (not approval or certification).",
+    "boundary": "Review and deliberately choose all six answers; the initial selections are defaults, not verified facts. Each question has equal weight. For example, five highest answers and the lowest governance answer still give 83%; missing governance must be addressed before a pilot. A high score is not an audit, certification, compliance finding or implementation approval. Answers are scored locally in your browser and are not sent to Zion."
   },
   "pt-BR": {
     "suffix": "pt-br",
     "dir": "pt",
     "name": "Português (Brasil)",
     "title": "Avaliação de prontidão para IA",
-    "desc": "Avalie a prontidão da sua organização para IA em seis dimensões e receba orientações para avançar.",
-    "intro": "Seis perguntas, uma pontuação e orientações práticas para adoção. Ferramenta gratuita da",
+    "desc": "Autoavaliação ilustrativa em seis questões de prontidão para IA, com uma sugestão de próximo passo.",
+    "intro": "Seis respostas autodeclaradas, uma pontuação ilustrativa e uma sugestão de próximo passo. Ferramenta gratuita da",
     "language": "Idioma da avaliação",
     "reset": "Ao trocar de idioma, suas respostas são reiniciadas.",
     "button": "Ver minha pontuação",
@@ -151,15 +152,16 @@
         "Liderança apoia ativamente as iniciativas"
       ]
     ],
-    "governanceGuide": "Para a questão de governança, revise as evidências necessárias antes de um piloto de IA (sem aprovação ou certificação)."
+    "governanceGuide": "Para a questão de governança, revise as evidências necessárias antes de um piloto de IA (sem aprovação ou certificação).",
+    "boundary": "Revise e escolha deliberadamente as seis respostas; as seleções iniciais são padrões, não fatos verificados. Cada questão tem o mesmo peso. Por exemplo, cinco respostas de maior pontuação e a resposta de menor pontuação em governança ainda resultam em 83%; a falta de governança deve ser tratada antes de um piloto. Uma pontuação alta não é auditoria, certificação, constatação de conformidade nem aprovação para implementação. As respostas são pontuadas localmente no navegador e não são enviadas à Zion."
   },
   "es": {
     "suffix": "es",
     "dir": "es",
     "name": "Español",
     "title": "Evaluación de preparación para la IA",
-    "desc": "Evalúe la preparación de su organización para la IA en seis dimensiones y obtenga orientaciones para avanzar.",
-    "intro": "Seis preguntas, una puntuación y orientaciones prácticas para la adopción. Herramienta gratuita de",
+    "desc": "Autoevaluación orientativa mediante seis preguntas de preparación para la IA, con una sugerencia de siguiente paso.",
+    "intro": "Seis respuestas autodeclaradas, una puntuación orientativa y una sugerencia de siguiente paso. Herramienta gratuita de",
     "language": "Idioma de la evaluación",
     "reset": "Al cambiar de idioma, se reinician las respuestas.",
     "button": "Ver mi puntuación",
@@ -228,15 +230,16 @@
         "Dirección que apoya activamente las iniciativas"
       ]
     ],
-    "governanceGuide": "Para la pregunta sobre gobernanza, revisa las evidencias necesarias antes de un piloto de IA (no equivale a aprobación ni certificación)."
+    "governanceGuide": "Para la pregunta sobre gobernanza, revisa las evidencias necesarias antes de un piloto de IA (no equivale a aprobación ni certificación).",
+    "boundary": "Revise y elija deliberadamente las seis respuestas; las selecciones iniciales son valores predeterminados, no hechos verificados. Cada pregunta tiene el mismo peso. Por ejemplo, cinco respuestas de máxima puntuación y la de mínima puntuación en gobernanza todavía dan un 83%; la falta de gobernanza debe abordarse antes de un piloto. Una puntuación alta no es una auditoría, certificación, constatación de cumplimiento ni aprobación de implementación. Las respuestas se puntúan localmente en el navegador y no se envían a Zion."
   },
   "fr": {
     "suffix": "fr",
     "dir": "fr",
     "name": "Français",
     "title": "Évaluation de la maturité en IA",
-    "desc": "Évaluez la maturité de votre organisation en IA selon six dimensions et obtenez des pistes pour avancer.",
-    "intro": "Six questions, un score et des pistes concrètes d’adoption. Un outil gratuit de",
+    "desc": "Autoévaluation indicative en six questions sur la maturité en IA, avec une suggestion de prochaine étape.",
+    "intro": "Six réponses autodéclarées, un score indicatif et une proposition de prochaine étape. Un outil gratuit de",
     "language": "Langue de l’évaluation",
     "reset": "Changer de langue réinitialise vos réponses.",
     "button": "Afficher mon score",
@@ -305,15 +308,16 @@
         "Direction qui soutient activement les initiatives"
       ]
     ],
-    "governanceGuide": "Pour la question de gouvernance, examinez les éléments de preuve nécessaires avant un pilote IA (sans approbation ni certification)."
+    "governanceGuide": "Pour la question de gouvernance, examinez les éléments de preuve nécessaires avant un pilote IA (sans approbation ni certification).",
+    "boundary": "Relisez et choisissez délibérément les six réponses : les sélections initiales sont des valeurs par défaut, pas des faits vérifiés. Chaque question a le même poids. Par exemple, cinq réponses au niveau maximal et celle au niveau minimal pour la gouvernance donnent encore 83 % ; l’absence de gouvernance doit être traitée avant un pilote. Un score élevé ne constitue ni un audit, ni une certification, ni un constat de conformité, ni une autorisation de mise en œuvre. Les réponses sont notées localement dans votre navigateur et ne sont pas envoyées à Zion."
   },
   "de": {
     "suffix": "de",
     "dir": "de",
     "name": "Deutsch",
     "title": "KI-Reifegradbewertung",
-    "desc": "Bewerten Sie die KI-Reife Ihrer Organisation in sechs Bereichen und erhalten Sie Empfehlungen für die nächsten Schritte.",
-    "intro": "Sechs Fragen, ein Ergebnis und praktische Empfehlungen für den Einstieg. Ein kostenloses Werkzeug von",
+    "desc": "Beispielhafte Selbstbewertung anhand von sechs Fragen zur KI-Reife mit einem vorgeschlagenen nächsten Schritt.",
+    "intro": "Sechs selbst angegebene Antworten, ein beispielhafter Wert und ein vorgeschlagener nächster Schritt. Ein kostenloses Werkzeug von",
     "language": "Sprache der Bewertung",
     "reset": "Ein Sprachwechsel setzt Ihre Antworten zurück.",
     "button": "Mein Ergebnis anzeigen",
@@ -382,6 +386,7 @@
         "Leitung unterstützt Vorhaben aktiv"
       ]
     ],
-    "governanceGuide": "Zur Governance-Frage: Prüfen Sie die erforderlichen Nachweise vor einem KI-Pilotprojekt (keine Freigabe oder Zertifizierung)."
+    "governanceGuide": "Zur Governance-Frage: Prüfen Sie die erforderlichen Nachweise vor einem KI-Pilotprojekt (keine Freigabe oder Zertifizierung).",
+    "boundary": "Prüfen und wählen Sie alle sechs Antworten bewusst aus; die anfänglichen Auswahlen sind Standardwerte, keine geprüften Tatsachen. Jede Frage hat dasselbe Gewicht. Beispielsweise ergeben fünf Höchstbewertungen und die niedrigste Governance-Bewertung immer noch 83 %; fehlende Governance muss vor einem Pilotprojekt geklärt werden. Ein hoher Wert ist weder ein Audit noch eine Zertifizierung, eine Feststellung der Konformität oder eine Umsetzungsfreigabe. Die Antworten werden lokal im Browser ausgewertet und nicht an Zion übermittelt."
   }
 }
