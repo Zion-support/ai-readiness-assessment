@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Readiness Assessment | Zion Tech Group</title>
-<meta name="description" content="Score your organization&#39;s AI readiness across 6 dimensions and get a roadmap.">
+<meta name="description" content="Illustrative self-assessment across six AI readiness questions with one suggested next step.">
 <link rel="canonical" href="https://ziontechgroup.com/ai-readiness-assessment/">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-readiness-assessment/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-readiness-assessment/index-pt-br.html">
@@ -19,7 +19,7 @@
 <main class="wrap">
 <a class="brand" href="https://ziontechgroup.com">Zion Tech Group</a>
 <h1>🧭 AI Readiness Assessment</h1>
-<p style="color:#aab6d0">Six questions, one score, a practical adoption roadmap. Free tool by <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p style="color:#aab6d0">Six self-reported answers, one illustrative score and a suggested next step. Free tool by <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <nav aria-label="Assessment language" aria-describedby="locale-reset">
 <ul class="lang-list">
 <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
@@ -30,6 +30,7 @@
 </ul>
 <p id="locale-reset" style="color:#aab6d0">Changing language resets your answers.</p>
 </nav>
+<p id="assessment-boundary">Review and deliberately choose all six answers; the initial selections are defaults, not verified facts. Each question has equal weight. For example, five highest answers and the lowest governance answer still give 83%; missing governance must be addressed before a pilot. A high score is not an audit, certification, compliance finding or implementation approval. Answers are scored locally in your browser and are not sent to Zion.</p>
 <div id="qs">
 <label for="q0">1. Data quality: how clean and accessible is your data?</label>
 <select id="q0"><option value="1">Chaotic silos</option><option value="2">Some structured sources</option><option value="3">Governed, documented pipelines</option></select>
@@ -44,7 +45,7 @@
 <label for="q5">6. Leadership: executive sponsorship?</label>
 <select id="q5"><option value="1">Skeptical</option><option value="2">Interested</option><option value="3">Actively sponsoring initiatives</option></select>
 </div>
-<button type="button" id="score-button" aria-controls="r">Get my score</button>
+<button type="button" id="score-button" aria-controls="r" aria-describedby="assessment-boundary">Get my score</button>
 <p id="score-status" class="sr-only" role="status" aria-atomic="true" data-label="Readiness score" data-next="Recommended next step"></p>
 <div class="r" id="r" hidden>
 <p>Readiness score: <span class="score" id="percent"></span> — <b id="stage"></b></p>
