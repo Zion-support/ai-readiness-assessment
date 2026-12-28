@@ -17,7 +17,7 @@
       "Scaler"
     ],
     "tips": [
-      "Start with education + one low-risk pilot (e.g. AI email triage or meeting notes).",
+      "Start with training and a local exercise using fictional or public snippets. Do not enter real emails, meeting recordings, or client or employee data. Before a real pilot, confirm permitted data, access and a named human reviewer.",
       "Formalize governance, pick 2–3 backlog use cases, measure ROI with our calculator.",
       "Move to platform thinking: agent orchestration, compliance automation, shared eval infrastructure."
     ],
@@ -75,7 +75,9 @@
       ]
     ],
     "governanceGuide": "For the governance question, review evidence needed before an AI pilot (not approval or certification).",
-    "boundary": "Review and deliberately choose all six answers; the initial selections are defaults, not verified facts. Each question has equal weight. For example, five highest answers and the lowest governance answer still give 83%; missing governance must be addressed before a pilot. A high score is not an audit, certification, compliance finding or implementation approval. Answers are scored locally in your browser and are not sent to Zion."
+    "boundary": "Review and deliberately choose all six answers; the initial selections are defaults, not verified facts. Each question has equal weight. For example, five highest answers and the lowest governance answer still give 83%; missing governance must be addressed before a pilot. A high score is not an audit, certification, compliance finding or implementation approval. Answers are scored locally in your browser and are not sent to Zion.",
+    "exerciseLabel": "Try a local fictional excerpt exercise",
+    "exerciseNote": "This separate lookup matches text literally, does not generate answers or validate citations, and receives none of your assessment answers."
   },
   "pt-BR": {
     "suffix": "pt-br",
@@ -95,7 +97,7 @@
       "Expansão"
     ],
     "tips": [
-      "Comece com capacitação e um piloto de baixo risco, como triagem de e-mails ou anotações de reuniões.",
+      "Comece com capacitação e um exercício local usando trechos fictícios ou públicos. Não insira e-mails reais, gravações de reuniões nem dados de clientes ou funcionários. Antes de um piloto real, confirme os dados permitidos, o acesso e a pessoa responsável pela revisão.",
       "Formalize a governança, escolha 2 a 3 casos de uso da lista e meça o retorno com nossa calculadora.",
       "Passe a trabalhar com uma plataforma: orquestração de agentes, automação de conformidade e infraestrutura compartilhada de avaliação."
     ],
@@ -153,7 +155,9 @@
       ]
     ],
     "governanceGuide": "Para a questão de governança, revise as evidências necessárias antes de um piloto de IA (sem aprovação ou certificação).",
-    "boundary": "Revise e escolha deliberadamente as seis respostas; as seleções iniciais são padrões, não fatos verificados. Cada questão tem o mesmo peso. Por exemplo, cinco respostas de maior pontuação e a resposta de menor pontuação em governança ainda resultam em 83%; a falta de governança deve ser tratada antes de um piloto. Uma pontuação alta não é auditoria, certificação, constatação de conformidade nem aprovação para implementação. As respostas são pontuadas localmente no navegador e não são enviadas à Zion."
+    "boundary": "Revise e escolha deliberadamente as seis respostas; as seleções iniciais são padrões, não fatos verificados. Cada questão tem o mesmo peso. Por exemplo, cinco respostas de maior pontuação e a resposta de menor pontuação em governança ainda resultam em 83%; a falta de governança deve ser tratada antes de um piloto. Uma pontuação alta não é auditoria, certificação, constatação de conformidade nem aprovação para implementação. As respostas são pontuadas localmente no navegador e não são enviadas à Zion.",
+    "exerciseLabel": "Experimente um exercício local com trechos fictícios",
+    "exerciseNote": "Esta busca separada faz correspondência literal, não gera respostas nem valida citações, e não recebe suas respostas da avaliação."
   },
   "es": {
     "suffix": "es",
@@ -173,7 +177,7 @@
       "Expansión"
     ],
     "tips": [
-      "Empiece con formación y una prueba piloto de bajo riesgo, como clasificar correos o tomar notas de reuniones.",
+      "Empiece con formación y un ejercicio local con fragmentos ficticios o públicos. No introduzca correos reales, grabaciones de reuniones ni datos de clientes o empleados. Antes de un piloto real, confirme los datos permitidos, el acceso y la persona responsable de la revisión.",
       "Formalice la gobernanza, elija 2 o 3 casos de uso pendientes y mida el retorno con nuestra calculadora.",
       "Adopte un enfoque de plataforma: orquestación de agentes, automatización del cumplimiento e infraestructura compartida de evaluación."
     ],
@@ -231,7 +235,9 @@
       ]
     ],
     "governanceGuide": "Para la pregunta sobre gobernanza, revisa las evidencias necesarias antes de un piloto de IA (no equivale a aprobación ni certificación).",
-    "boundary": "Revise y elija deliberadamente las seis respuestas; las selecciones iniciales son valores predeterminados, no hechos verificados. Cada pregunta tiene el mismo peso. Por ejemplo, cinco respuestas de máxima puntuación y la de mínima puntuación en gobernanza todavía dan un 83%; la falta de gobernanza debe abordarse antes de un piloto. Una puntuación alta no es una auditoría, certificación, constatación de cumplimiento ni aprobación de implementación. Las respuestas se puntúan localmente en el navegador y no se envían a Zion."
+    "boundary": "Revise y elija deliberadamente las seis respuestas; las selecciones iniciales son valores predeterminados, no hechos verificados. Cada pregunta tiene el mismo peso. Por ejemplo, cinco respuestas de máxima puntuación y la de mínima puntuación en gobernanza todavía dan un 83%; la falta de gobernanza debe abordarse antes de un piloto. Una puntuación alta no es una auditoría, certificación, constatación de cumplimiento ni aprobación de implementación. Las respuestas se puntúan localmente en el navegador y no se envían a Zion.",
+    "exerciseLabel": "Pruebe un ejercicio local con fragmentos ficticios",
+    "exerciseNote": "Esta búsqueda independiente hace coincidencias literales, no genera respuestas ni valida citas, y no recibe sus respuestas de la evaluación."
   },
   "fr": {
     "suffix": "fr",
@@ -251,7 +257,7 @@
       "Déploiement à grande échelle"
     ],
     "tips": [
-      "Commencez par une formation et un pilote à faible risque, par exemple le tri des e-mails ou la prise de notes en réunion.",
+      "Commencez par une formation et un exercice local avec des extraits fictifs ou publics. Ne saisissez pas de vrais e-mails, d’enregistrements de réunion ni de données de clients ou de salariés. Avant tout pilote réel, confirmez les données autorisées, l’accès et la personne chargée de la revue.",
       "Formalisez la gouvernance, choisissez 2 à 3 cas d’usage prioritaires et mesurez le retour sur investissement avec notre calculateur.",
       "Adoptez une approche de plateforme : orchestration d’agents, automatisation de la conformité et infrastructure d’évaluation partagée."
     ],
@@ -309,7 +315,9 @@
       ]
     ],
     "governanceGuide": "Pour la question de gouvernance, examinez les éléments de preuve nécessaires avant un pilote IA (sans approbation ni certification).",
-    "boundary": "Relisez et choisissez délibérément les six réponses : les sélections initiales sont des valeurs par défaut, pas des faits vérifiés. Chaque question a le même poids. Par exemple, cinq réponses au niveau maximal et celle au niveau minimal pour la gouvernance donnent encore 83 % ; l’absence de gouvernance doit être traitée avant un pilote. Un score élevé ne constitue ni un audit, ni une certification, ni un constat de conformité, ni une autorisation de mise en œuvre. Les réponses sont notées localement dans votre navigateur et ne sont pas envoyées à Zion."
+    "boundary": "Relisez et choisissez délibérément les six réponses : les sélections initiales sont des valeurs par défaut, pas des faits vérifiés. Chaque question a le même poids. Par exemple, cinq réponses au niveau maximal et celle au niveau minimal pour la gouvernance donnent encore 83 % ; l’absence de gouvernance doit être traitée avant un pilote. Un score élevé ne constitue ni un audit, ni une certification, ni un constat de conformité, ni une autorisation de mise en œuvre. Les réponses sont notées localement dans votre navigateur et ne sont pas envoyées à Zion.",
+    "exerciseLabel": "Essayez un exercice local avec des extraits fictifs",
+    "exerciseNote": "Cette recherche distincte fait des correspondances littérales, ne génère pas de réponses, ne valide pas de citations et ne reçoit aucune de vos réponses à l’évaluation."
   },
   "de": {
     "suffix": "de",
@@ -329,7 +337,7 @@
       "Skalierung"
     ],
     "tips": [
-      "Beginnen Sie mit Schulungen und einem risikoarmen Pilotprojekt, etwa zum Sortieren von E-Mails oder für Besprechungsnotizen.",
+      "Beginnen Sie mit Schulungen und einer lokalen Übung mit fiktiven oder öffentlichen Auszügen. Geben Sie keine echten E-Mails, Besprechungsaufzeichnungen oder Kunden- oder Beschäftigtendaten ein. Bestätigen Sie vor einem realen Pilotprojekt zulässige Daten, Zugriffsrechte und eine benannte prüfende Person.",
       "Formalisieren Sie die Governance, wählen Sie 2 bis 3 vorgemerkte Anwendungsfälle und messen Sie den Ertrag mit unserem Rechner.",
       "Setzen Sie auf einen Plattformansatz: Orchestrierung von Agenten, automatisierte Compliance und gemeinsame Bewertungsinfrastruktur."
     ],
@@ -387,6 +395,8 @@
       ]
     ],
     "governanceGuide": "Zur Governance-Frage: Prüfen Sie die erforderlichen Nachweise vor einem KI-Pilotprojekt (keine Freigabe oder Zertifizierung).",
-    "boundary": "Prüfen und wählen Sie alle sechs Antworten bewusst aus; die anfänglichen Auswahlen sind Standardwerte, keine geprüften Tatsachen. Jede Frage hat dasselbe Gewicht. Beispielsweise ergeben fünf Höchstbewertungen und die niedrigste Governance-Bewertung immer noch 83 %; fehlende Governance muss vor einem Pilotprojekt geklärt werden. Ein hoher Wert ist weder ein Audit noch eine Zertifizierung, eine Feststellung der Konformität oder eine Umsetzungsfreigabe. Die Antworten werden lokal im Browser ausgewertet und nicht an Zion übermittelt."
+    "boundary": "Prüfen und wählen Sie alle sechs Antworten bewusst aus; die anfänglichen Auswahlen sind Standardwerte, keine geprüften Tatsachen. Jede Frage hat dasselbe Gewicht. Beispielsweise ergeben fünf Höchstbewertungen und die niedrigste Governance-Bewertung immer noch 83 %; fehlende Governance muss vor einem Pilotprojekt geklärt werden. Ein hoher Wert ist weder ein Audit noch eine Zertifizierung, eine Feststellung der Konformität oder eine Umsetzungsfreigabe. Die Antworten werden lokal im Browser ausgewertet und nicht an Zion übermittelt.",
+    "exerciseLabel": "Lokale Übung mit fiktiven Textauszügen ausprobieren",
+    "exerciseNote": "Diese separate Suche findet wörtliche Treffer, erzeugt keine Antworten, prüft keine Quellenangaben und erhält keine Antworten aus Ihrer Selbsteinschätzung."
   }
 }
