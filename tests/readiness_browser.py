@@ -50,6 +50,35 @@ BOUNDARY = {
 }
 
 
+EXERCISE = {
+    "en": [
+        "Start with training and a local exercise using fictional or public snippets. Do not enter real emails, meeting recordings, or client or employee data. Before a real pilot, confirm permitted data, access and a named human reviewer.",
+        "Try a local fictional excerpt exercise",
+        "This separate lookup matches text literally, does not generate answers or validate citations, and receives none of your assessment answers."
+    ],
+    "pt-BR": [
+        "Comece com capacitação e um exercício local usando trechos fictícios ou públicos. Não insira e-mails reais, gravações de reuniões nem dados de clientes ou funcionários. Antes de um piloto real, confirme os dados permitidos, o acesso e a pessoa responsável pela revisão.",
+        "Experimente um exercício local com trechos fictícios",
+        "Esta busca separada faz correspondência literal, não gera respostas nem valida citações, e não recebe suas respostas da avaliação."
+    ],
+    "es": [
+        "Empiece con formación y un ejercicio local con fragmentos ficticios o públicos. No introduzca correos reales, grabaciones de reuniones ni datos de clientes o empleados. Antes de un piloto real, confirme los datos permitidos, el acceso y la persona responsable de la revisión.",
+        "Pruebe un ejercicio local con fragmentos ficticios",
+        "Esta búsqueda independiente hace coincidencias literales, no genera respuestas ni valida citas, y no recibe sus respuestas de la evaluación."
+    ],
+    "fr": [
+        "Commencez par une formation et un exercice local avec des extraits fictifs ou publics. Ne saisissez pas de vrais e-mails, d’enregistrements de réunion ni de données de clients ou de salariés. Avant tout pilote réel, confirmez les données autorisées, l’accès et la personne chargée de la revue.",
+        "Essayez un exercice local avec des extraits fictifs",
+        "Cette recherche distincte fait des correspondances littérales, ne génère pas de réponses, ne valide pas de citations et ne reçoit aucune de vos réponses à l’évaluation."
+    ],
+    "de": [
+        "Beginnen Sie mit Schulungen und einer lokalen Übung mit fiktiven oder öffentlichen Auszügen. Geben Sie keine echten E-Mails, Besprechungsaufzeichnungen oder Kunden- oder Beschäftigtendaten ein. Bestätigen Sie vor einem realen Pilotprojekt zulässige Daten, Zugriffsrechte und eine benannte prüfende Person.",
+        "Lokale Übung mit fiktiven Textauszügen ausprobieren",
+        "Diese separate Suche findet wörtliche Treffer, erzeugt keine Antworten, prüft keine Quellenangaben und erhält keine Antworten aus Ihrer Selbsteinschätzung."
+    ]
+}
+
+
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
@@ -129,7 +158,23 @@ class ReadinessTests(unittest.TestCase):
                 link = f'<a id="governance-evidence-link" href="{target}" hreflang="{lang}">{labels[lang]}</a>'
                 self.assertEqual(html.count(link), 1)
                 self.assertEqual(html.count('id="governance-evidence-link"'), 1)
-                self.assertIn(f'</template>\n<p>{link}</p>\n<div class="net">', html)
+                self.assertIn(f'</template>\n<p>{link}</p>\n<p><a id="fictional-exercise-link"', html)
+                self.assertLess(html.index('id="fictional-exercise-link"'), html.index('<div class="net">'))
+
+    def test_fictional_exercise_and_explorer_contract(self):
+        readme = (ROOT / "README.md").read_text()
+        for lang, loc in LOCALES.items():
+            with self.subTest(lang=lang):
+                html = (ROOT / (path(loc) or "index.html")).read_text()
+                target = PUBLIC + "/knowledge-base-copilot/" + path(loc) + "#snippet-check"
+                tip, label, note = EXERCISE[lang]
+                self.assertEqual(loc["tips"][0], tip)
+                self.assertEqual((loc["exerciseLabel"], loc["exerciseNote"]), (label, note))
+                self.assertIn(f'<span data-tier="0" data-stage="{loc["stages"][0]}">{tip}</span>', html)
+                self.assertEqual(html.count(f'<a id="fictional-exercise-link" href="{target}" lang="{lang}" hreflang="{lang}" aria-describedby="fictional-exercise-note">{label}</a>'), 1)
+                self.assertEqual(html.count(f'<p id="fictional-exercise-note">{note}</p>'), 1)
+                self.assertIn(target, readme)
+                self.assertEqual(len(re.findall(r"<a\b", html)), 20)
 
     def test_governance_guide_keyboard_without_scoring(self):
         routes = {"en":"", "pt-BR":"pt/", "es":"es/", "fr":"fr/", "de":"de/"}
@@ -143,6 +188,7 @@ class ReadinessTests(unittest.TestCase):
                         requests = []
                         page.on("request", lambda request: requests.append((request.method, request.url)))
                         destination = PUBLIC + "/ai-compliance-auditor/" + routes[lang]
+                        exercise = PUBLIC + "/knowledge-base-copilot/" + path(loc)
                         def handle(route):
                             if route.request.method != "GET":
                                 return route.abort()
@@ -153,6 +199,9 @@ class ReadinessTests(unittest.TestCase):
                                 checkboxes = '<input type="checkbox">' * 4
                                 return route.fulfill(status=200, content_type="text/html",
                                     body=f'<!doctype html><html lang="{lang}"><head><link rel="canonical" href="{destination}"></head><main><h1>AI pilot evidence fixture</h1><form id="review" method="dialog" tabindex="-1">{checkboxes}</form></main></html>')
+                            if route.request.url == exercise:
+                                return route.fulfill(status=200, content_type="text/html",
+                                    body=f'<!doctype html><html lang="{lang}"><head><link rel="canonical" href="{exercise}"></head><main><h2 id="snippet-check" tabindex="-1">Fictional excerpts fixture</h2><textarea id="kb"></textarea><input id="q"><div id="out" role="status"></div></main></html>')
                             return route.abort()
                         page.route("**/*", handle)
                         self.assertEqual(page.goto(base + path(loc), wait_until="networkidle").status, 200)
@@ -175,7 +224,30 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(page.locator('link[rel=canonical]').get_attribute("href"), destination)
                         self.assertEqual(page.locator("#review input[type=checkbox]").count(), 4)
                         self.assertEqual(page.locator("#review input:checked").count(), 0)
-                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u == destination) for m, u in requests), requests)
+                        page.go_back(wait_until="networkidle")
+                        self.assertEqual(values(), ["1"] * 6)
+                        self.assertFalse(page.locator("#r").is_visible())
+                        page.locator("#governance-evidence-link").press("Tab")
+                        exercise_link = page.locator("#fictional-exercise-link:focus")
+                        self.assertEqual(exercise_link.count(), 1)
+                        self.assertEqual(exercise_link.get_attribute("href"), exercise + "#snippet-check")
+                        self.assertEqual(exercise_link.get_attribute("hreflang"), lang)
+                        self.assertEqual(exercise_link.get_attribute("aria-describedby"), "fictional-exercise-note")
+                        self.assertEqual(exercise_link.evaluate("a => getComputedStyle(a).outlineStyle"), "solid")
+                        page.keyboard.press("Enter")
+                        page.wait_for_url(exercise + "#snippet-check")
+                        page.wait_for_function("document.activeElement?.id === 'snippet-check'")
+                        self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                        self.assertEqual(page.locator('link[rel=canonical]').get_attribute("href"), exercise)
+                        self.assertEqual(page.locator("#kb").input_value(), "")
+                        self.assertEqual(page.locator("#q").input_value(), "")
+                        self.assertEqual(page.locator("#out").inner_text(), "")
+                        self.assertEqual(page.locator("form").count(), 0)
+                        page.go_back(wait_until="networkidle")
+                        self.assertEqual(values(), ["1"] * 6)
+                        self.assertFalse(page.locator("#r").is_visible())
+                        self.assertTrue(all(m == "GET" and (u.startswith(base) or u in (destination, exercise)) for m, u in requests), requests)
+                        print(f"{lang} {width}px: fictional exercise native GET/Tab/Enter/Back, no transfer or scoring")
                         self.assertEqual(context.storage_state()["origins"], [])
                         self.assertEqual(context.cookies(), [])
                         print(f"{lang} {width}px: native governance evidence keyboard, defaults and approval boundary preserved")
@@ -268,6 +340,8 @@ class ReadinessTests(unittest.TestCase):
                             self.assertEqual(page.locator("#percent").inner_text(), f"{total}%")
                             self.assertEqual(page.locator("#stage").inner_text(), loc["stages"][tier])
                             self.assertEqual(page.locator("#recommendation").inner_text(), loc["tips"][tier])
+                            if tier == 0:
+                                self.assertEqual(page.locator("#recommendation").inner_text(), EXERCISE[lang][0])
                             self.assertTrue(button.evaluate("e => e === document.activeElement"))
                             self.assertEqual(status.text_content(), f"{loc['score']}: {total}% — {loc['stages'][tier]}. {loc['next']}: {loc['tips'][tier]}")
                         self.assertEqual(requests, before_scoring)
@@ -286,6 +360,8 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(page.locator("a[href='" + PUBLIC + "/configurator/']").count(), 0)
                         page.keyboard.press("Tab")
                         self.assertEqual(page.locator("#governance-evidence-link:focus").count(), 1)
+                        page.keyboard.press("Tab")
+                        self.assertEqual(page.locator("#fictional-exercise-link:focus").count(), 1)
                         page.keyboard.press("Tab")
                         self.assertTrue(ret.evaluate("e => e === document.activeElement"))
                         page.route(destination, lambda route: route.fulfill(status=200, content_type="text/plain", body="Directory destination fixture"))
