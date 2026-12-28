@@ -20,7 +20,9 @@ These are the static Pages routes for this repository. The English root stays th
 
 ## What it does
 
-Six questions produce a 0–100% readiness score and one recommended next step across three stages. Answers are scored in the browser; the page neither stores nor submits them. Optional planning links open the free online Discovery questionnaire and separate plans pages. The local score is an illustrative self-assessment, not a certification, audit or implementation authorization. Changing language reloads the assessment and clears the answers.
+Six questions produce a 0–100% readiness score and one recommended next step across three stages. Answers are scored in the browser; the page neither stores nor submits them. Optional planning links open the free online Discovery questionnaire and separate plans pages. The local score is an illustrative self-assessment, not a certification, audit or implementation authorization. Changing language reloads the assessment and clears the answers. Explorer-level guidance is training and a public/fictional local excerpt exercise, not processing real email, recordings or client/employee data. Confirm permitted data, access and a named human reviewer before a real pilot.
+
+Separate literal excerpt exercise: [en](https://ziontechgroup.com/knowledge-base-copilot/#snippet-check) · [pt-BR](https://ziontechgroup.com/knowledge-base-copilot/index-pt-br.html#snippet-check) · [es](https://ziontechgroup.com/knowledge-base-copilot/index-es.html#snippet-check) · [fr](https://ziontechgroup.com/knowledge-base-copilot/index-fr.html#snippet-check) · [de](https://ziontechgroup.com/knowledge-base-copilot/index-de.html#snippet-check). No assessment answers transferred; no generated answer or citation validation.
 
 Edit `scripts/locales.json`, then run `node scripts/build.mjs`. Check generated HTML with `node scripts/build.mjs --check`. The Chromium QA in `tests/readiness_browser.py` exercises fictional answers, keyboard navigation, mobile and desktop layouts, localized routing and no network requests while scoring.
 
