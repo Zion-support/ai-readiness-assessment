@@ -1,10 +1,10 @@
 # AI Readiness Assessment — Zion Tech Group
 
-Scored AI readiness questionnaire with a personalized adoption roadmap — part of the **Zion App Network**.
+Scored AI readiness questionnaire with one illustrative next-step suggestion — part of the **Zion App Network**.
 
 - 🌐 Live app: https://ziontechgroup.com/ai-readiness-assessment/
 - 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
-- 📞 Discovery call: https://ziontechgroup.com/discovery/
+- Free online Discovery: [English](https://ziontechgroup.com/en/discovery/#dq) · [Português (Brasil)](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 
 ## Language routes
 
@@ -20,7 +20,7 @@ These are the static Pages routes for this repository. The English root stays th
 
 ## What it does
 
-Six questions produce a 0–100% readiness score and one recommended next step across three stages. Answers are scored in the browser; the page neither stores nor submits them. The existing optional planning links go to Zion's configurator. Changing language reloads the assessment and clears the answers.
+Six questions produce a 0–100% readiness score and one recommended next step across three stages. Answers are scored in the browser; the page neither stores nor submits them. Optional planning links open the free online Discovery questionnaire and separate plans pages. The local score is an illustrative self-assessment, not a certification, audit or implementation authorization. Changing language reloads the assessment and clears the answers.
 
 Edit `scripts/locales.json`, then run `node scripts/build.mjs`. Check generated HTML with `node scripts/build.mjs --check`. The Chromium QA in `tests/readiness_browser.py` exercises fictional answers, keyboard navigation, mobile and desktop layouts, localized routing and no network requests while scoring.
 

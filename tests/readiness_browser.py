@@ -49,7 +49,7 @@ def path(locale):
 class ReadinessTests(unittest.TestCase):
     def test_direct_discovery_and_plans_language_contract(self):
         labels = {"en":["Explore free online Discovery →","View plans and pricing →"],"pt-BR":["Explorar o Discovery online gratuito →","Ver planos e preços →"],"es":["Explorar el Discovery gratuito en línea →","Ver planes y precios (en inglés) →"],"fr":["Découvrir le Discovery gratuit en ligne →","Voir les offres et tarifs (en anglais) →"],"de":["Kostenloses Online-Discovery erkunden →","Tarife und Preise ansehen (auf Englisch) →"]}
-        discoveries = {"en":"/en/discovery/","pt-BR":"/discovery/","es":"/es/discovery/","fr":"/fr/discovery/","de":"/de/discovery/"}
+        discoveries = {"en":"/en/discovery/","pt-BR":"/pt/discovery/","es":"/es/discovery/","fr":"/fr/discovery/","de":"/de/discovery/"}
         for lang, loc in LOCALES.items():
             with self.subTest(lang=lang):
                 html = (ROOT / (path(loc) or "index.html")).read_text()
@@ -60,6 +60,14 @@ class ReadinessTests(unittest.TestCase):
                 for href, language, label in zip(hrefs, langs, labels[lang]):
                     self.assertEqual(html.count(f'<a href="{href}" hreflang="{language}">{label}</a>'), 1)
                 self.assertEqual([loc["roadmap"], loc["proposal"]], labels[lang])
+
+    def test_readme_describes_native_free_discovery_and_scope(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertNotIn("Discovery call:", readme)
+        self.assertNotIn("go to Zion\'s configurator", readme)
+        self.assertIn("illustrative self-assessment", readme)
+        for loc in LOCALES.values():
+            self.assertIn(PUBLIC + "/" + loc["dir"] + "/discovery/#dq", readme)
 
     def test_related_roi_link_keeps_native_locale(self):
         root = PUBLIC + "/roi-calculator/"
@@ -225,7 +233,7 @@ class ReadinessTests(unittest.TestCase):
                         self.assertEqual(context.cookies(), [])
                         page.keyboard.press("Tab")
                         self.assertTrue(page.get_by_role("link", name=loc["roadmap"]).evaluate("e => e === document.activeElement"))
-                        discovery = PUBLIC + ("" if lang == "pt-BR" else "/" + lang) + "/discovery/"
+                        discovery = PUBLIC + "/" + loc["dir"] + "/discovery/"
                         plans = PUBLIC + ("/plans/" if lang == "pt-BR" else "/en/plans/")
                         plans_lang = "pt-BR" if lang == "pt-BR" else "en"
                         self.assertEqual(page.locator("#r a").get_attribute("href"), discovery + "#dq")
