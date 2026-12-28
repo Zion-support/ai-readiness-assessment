@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Evaluación de preparación para la IA | Zion Tech Group</title>
-<meta name="description" content="Evalúe la preparación de su organización para la IA en seis dimensiones y obtenga orientaciones para avanzar.">
+<meta name="description" content="Autoevaluación orientativa mediante seis preguntas de preparación para la IA, con una sugerencia de siguiente paso.">
 <link rel="canonical" href="https://ziontechgroup.com/ai-readiness-assessment/index-es.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-readiness-assessment/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-readiness-assessment/index-pt-br.html">
@@ -19,7 +19,7 @@
 <main class="wrap">
 <a class="brand" href="https://ziontechgroup.com">Zion Tech Group</a>
 <h1>🧭 Evaluación de preparación para la IA</h1>
-<p style="color:#aab6d0">Seis preguntas, una puntuación y orientaciones prácticas para la adopción. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p style="color:#aab6d0">Seis respuestas autodeclaradas, una puntuación orientativa y una sugerencia de siguiente paso. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <nav aria-label="Idioma de la evaluación" aria-describedby="locale-reset">
 <ul class="lang-list">
 <li><a href="./" lang="en" hreflang="en">English</a></li>
@@ -30,6 +30,7 @@
 </ul>
 <p id="locale-reset" style="color:#aab6d0">Al cambiar de idioma, se reinician las respuestas.</p>
 </nav>
+<p id="assessment-boundary">Revise y elija deliberadamente las seis respuestas; las selecciones iniciales son valores predeterminados, no hechos verificados. Cada pregunta tiene el mismo peso. Por ejemplo, cinco respuestas de máxima puntuación y la de mínima puntuación en gobernanza todavía dan un 83%; la falta de gobernanza debe abordarse antes de un piloto. Una puntuación alta no es una auditoría, certificación, constatación de cumplimiento ni aprobación de implementación. Las respuestas se puntúan localmente en el navegador y no se envían a Zion.</p>
 <div id="qs">
 <label for="q0">1. Calidad de los datos: ¿qué tan organizados y accesibles están sus datos?</label>
 <select id="q0"><option value="1">Datos dispersos y desorganizados</option><option value="2">Algunas fuentes estructuradas</option><option value="3">Flujos de datos gobernados y documentados</option></select>
@@ -44,7 +45,7 @@
 <label for="q5">6. Liderazgo: ¿hay respaldo ejecutivo?</label>
 <select id="q5"><option value="1">Dirección escéptica</option><option value="2">Dirección interesada</option><option value="3">Dirección que apoya activamente las iniciativas</option></select>
 </div>
-<button type="button" id="score-button" aria-controls="r">Ver mi puntuación</button>
+<button type="button" id="score-button" aria-controls="r" aria-describedby="assessment-boundary">Ver mi puntuación</button>
 <p id="score-status" class="sr-only" role="status" aria-atomic="true" data-label="Puntuación de preparación" data-next="Siguiente paso recomendado"></p>
 <div class="r" id="r" hidden>
 <p>Puntuación de preparación: <span class="score" id="percent"></span> — <b id="stage"></b></p>
