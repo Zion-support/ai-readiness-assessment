@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KI-Reifegradbewertung | Zion Tech Group</title>
-<meta name="description" content="Bewerten Sie die KI-Reife Ihrer Organisation in sechs Bereichen und erhalten Sie Empfehlungen für die nächsten Schritte.">
+<meta name="description" content="Beispielhafte Selbstbewertung anhand von sechs Fragen zur KI-Reife mit einem vorgeschlagenen nächsten Schritt.">
 <link rel="canonical" href="https://ziontechgroup.com/ai-readiness-assessment/index-de.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-readiness-assessment/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-readiness-assessment/index-pt-br.html">
@@ -19,7 +19,7 @@
 <main class="wrap">
 <a class="brand" href="https://ziontechgroup.com">Zion Tech Group</a>
 <h1>🧭 KI-Reifegradbewertung</h1>
-<p style="color:#aab6d0">Sechs Fragen, ein Ergebnis und praktische Empfehlungen für den Einstieg. Ein kostenloses Werkzeug von <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p style="color:#aab6d0">Sechs selbst angegebene Antworten, ein beispielhafter Wert und ein vorgeschlagener nächster Schritt. Ein kostenloses Werkzeug von <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <nav aria-label="Sprache der Bewertung" aria-describedby="locale-reset">
 <ul class="lang-list">
 <li><a href="./" lang="en" hreflang="en">English</a></li>
@@ -30,6 +30,7 @@
 </ul>
 <p id="locale-reset" style="color:#aab6d0">Ein Sprachwechsel setzt Ihre Antworten zurück.</p>
 </nav>
+<p id="assessment-boundary">Prüfen und wählen Sie alle sechs Antworten bewusst aus; die anfänglichen Auswahlen sind Standardwerte, keine geprüften Tatsachen. Jede Frage hat dasselbe Gewicht. Beispielsweise ergeben fünf Höchstbewertungen und die niedrigste Governance-Bewertung immer noch 83 %; fehlende Governance muss vor einem Pilotprojekt geklärt werden. Ein hoher Wert ist weder ein Audit noch eine Zertifizierung, eine Feststellung der Konformität oder eine Umsetzungsfreigabe. Die Antworten werden lokal im Browser ausgewertet und nicht an Zion übermittelt.</p>
 <div id="qs">
 <label for="q0">1. Datenqualität: Wie gut sind Ihre Daten organisiert und zugänglich?</label>
 <select id="q0"><option value="1">Unübersichtliche Datensilos</option><option value="2">Einige strukturierte Datenquellen</option><option value="3">Geregelte und dokumentierte Datenflüsse</option></select>
@@ -44,7 +45,7 @@
 <label for="q5">6. Führung: Gibt es Rückhalt durch die Unternehmensleitung?</label>
 <select id="q5"><option value="1">Skeptische Leitung</option><option value="2">Interessierte Leitung</option><option value="3">Leitung unterstützt Vorhaben aktiv</option></select>
 </div>
-<button type="button" id="score-button" aria-controls="r">Mein Ergebnis anzeigen</button>
+<button type="button" id="score-button" aria-controls="r" aria-describedby="assessment-boundary">Mein Ergebnis anzeigen</button>
 <p id="score-status" class="sr-only" role="status" aria-atomic="true" data-label="KI-Reifegrad" data-next="Empfohlener nächster Schritt"></p>
 <div class="r" id="r" hidden>
 <p>KI-Reifegrad: <span class="score" id="percent"></span> — <b id="stage"></b></p>
